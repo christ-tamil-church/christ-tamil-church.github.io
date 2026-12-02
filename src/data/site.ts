@@ -42,9 +42,9 @@ export const heroHeadline: {
   secondLine: string;
   greenLine: "first" | "second";
 } = {
-  firstLine: "இல்லான் எந்தனுக்கு என்றும் நிறைவாய்,",
+  firstLine: "காரிருள் நீங்கிடக் காசினி மீதிலே,",
   firstLineRest: "",
-  secondLine: "எல்லாம் தந்த உன்னை என்றும் துதிப்பேன்.",
+  secondLine: "கதிரொளியாய் ஜெனித்தார்.",
   greenLine: "first"
 };
 
@@ -54,9 +54,9 @@ export const heroHeadline: {
 // tablets and phones automatically; shorter verses read best in the hero.
 export const verseOfTheWeek = {
   label: "Focus Verse for the Week",
-  // Tamil O.V. wording copied from tamilbiblesearch.com/tamil-bible-online/2corinthians/9/
-  text: "மேலும், நீங்கள் எல்லாவற்றிலும் எப்பொழுதும் சம்பூரணமுடையவர்களாயும், சகலவித நற்கிரியைகளிலும் பெருகுகிறவர்களாயுமிருக்கும்படியாக, தேவன் உங்களிடத்தில் சகலவித கிருபையையும் பெருகச்செய்ய வல்லவராயிருக்கிறார்.",
-  reference: "2 Corinthians 9:8"
+  // Tamil O.V. wording copied from tamilbiblesearch.com/tamil-bible-online/isaiah/40/
+  text: "என் ஜனத்தை ஆற்றுங்கள், தேற்றுங்கள்;",
+  reference: "Isaiah 40:1"
 } as const;
 
 export type FeaturedEvent = {
@@ -86,17 +86,16 @@ export type FeaturedEvent = {
 // instead). When the flyer arrives, run the script above, then set
 // `flyer: siteImages.featuredEventFlyer` and describe it in `flyerAlt`.
 export const featuredEvent: FeaturedEvent | null = {
-  title: "Thanksgiving Day Special Service",
-  startsOn: "2026-11-26",
-  endsOn: "2026-11-26",
-  time: "11:30 AM",
+  title: "Second Sunday of Advent",
+  startsOn: "2026-12-06",
+  endsOn: "2026-12-06",
+  time: churchInfo.worship.time,
   location: churchInfo.address.short,
   directionsUrl: churchInfo.address.directionsUrl,
   summary:
-    "Join us on Thanksgiving morning as we give thanks to God, who supplies all we need and gives us more than enough.",
-  flyer: siteImages.featuredEventFlyer,
-  flyerAlt:
-    "\"In Everything, Give Thanks\" Thanksgiving Service flyer: God's Assurance, His Abundance and Our Acceptance. A cornucopia of autumn fruit and pumpkins beneath church arches, with a glowing cross over an open Bible. Thursday, November 26, 2026, 11:30 AM CST, Christ Tamil Church, 1330 63rd St, Downers Grove, IL 60516."
+    "Join us for Sunday worship this Advent as we hear God’s word of comfort and prepare our hearts for the coming of Christ, the light of the world.",
+  flyer: null,
+  flyerAlt: ""
 };
 
 export type ChurchEvent = {
