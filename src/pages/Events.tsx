@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarDays, Clock, Heart, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import FeaturedEventSection from "../components/FeaturedEventSection";
 import InnerHero from "../components/InnerHero";
 import { churchEvents, churchInfo, type ChurchEvent } from "../data/site";

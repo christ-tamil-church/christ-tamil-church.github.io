@@ -1,5 +1,5 @@
 import { ArrowRight, BookOpen, CalendarDays, Heart, MessageCircleQuestion, Search, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import InnerHero from "../components/InnerHero";
 import RelatedLinks, { type RelatedLink } from "../components/RelatedLinks";
 import SectionHeader from "../components/SectionHeader";

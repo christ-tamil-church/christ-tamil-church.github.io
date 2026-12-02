@@ -32,7 +32,9 @@ Open Graph tags, JSON-LD, and rendered body. It also writes `sitemap.xml`,
 - Code that runs during render must not touch `window` or `document` (do it in
   effects), because pages are rendered in Node at build time.
 - The public domain is `siteUrl` in `src/seo.ts`; change it with
-  `public/CNAME` when the site moves to christtamilchurch.com.
+  `public/CNAME` if the domain ever changes.
+- Link to pages with `Link`/`NavLink` from `src/components/SiteLink.tsx`, not
+  react-router directly, so hrefs match the canonical trailing-slash URLs.
 - SEO strategy, keyword targets, and verified church facts live in `seo/`.
 
 ## Stylesheet architecture

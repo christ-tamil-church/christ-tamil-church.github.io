@@ -1,5 +1,5 @@
 import { ArrowRight, BookOpen, CalendarDays, Headphones, School, ScrollText, Sprout } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import InnerHero from "../components/InnerHero";
 import SectionHeader from "../components/SectionHeader";
 import { siteImages } from "../data/images";

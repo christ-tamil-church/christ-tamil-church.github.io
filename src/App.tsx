@@ -18,7 +18,7 @@ import Serve from "./pages/Serve";
 import SundaySchool from "./pages/SundaySchool";
 import Visit from "./pages/Visit";
 import Worship from "./pages/Worship";
-import { legacyRedirects, type PagePath } from "./seo";
+import { legacyRedirects, trailingSlash, type PagePath } from "./seo";
 
 const clayPotPages = Object.fromEntries(
   clayPotWritings.map((writing) => [clayPotWritingPath(writing.slug), <ClayPotArticle slug={writing.slug} />])
@@ -53,7 +53,7 @@ export default function App() {
           <Route key={path} path={path} element={element} />
         ))}
         {Object.entries(legacyRedirects).map(([from, to]) => (
-          <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          <Route key={from} path={from} element={<Navigate to={trailingSlash(to)} replace />} />
         ))}
         <Route path="*" element={<NotFound />} />
       </Routes>

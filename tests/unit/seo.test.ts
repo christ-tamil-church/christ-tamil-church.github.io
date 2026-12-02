@@ -11,7 +11,8 @@ import {
   notFoundMeta,
   pageMeta,
   siteUrl,
-  structuredData
+  structuredData,
+  trailingSlash
 } from "../../src/seo";
 
 const paths = Object.keys(pageMeta) as Array<keyof typeof pageMeta>;
@@ -40,6 +41,19 @@ describe("canonicalUrl", () => {
     expect(canonicalUrl("/visit")).toBe(`${siteUrl}/visit/`);
     expect(canonicalUrl("/visit/")).toBe(`${siteUrl}/visit/`);
     expect(canonicalUrl("/grow/kids-circle")).toBe(`${siteUrl}/grow/kids-circle/`);
+  });
+});
+
+describe("trailingSlash", () => {
+  it.each([
+    ["/", "/"],
+    ["/visit", "/visit/"],
+    ["/visit/", "/visit/"],
+    ["/visit#mission", "/visit/#mission"],
+    ["/events?x=1#featured", "/events/?x=1#featured"],
+    ["#main-content", "#main-content"]
+  ])("%j → %j", (input, expected) => {
+    expect(trailingSlash(input)).toBe(expected);
   });
 });
 

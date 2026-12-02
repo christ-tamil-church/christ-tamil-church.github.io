@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "./SiteLink";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 import { churchInfo } from "../data/site";
 import ContactLink from "./ContactLink";

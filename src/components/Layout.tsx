@@ -1,12 +1,13 @@
 import { ChevronDown, Clock, Facebook, Instagram, Mail, MapPin, Menu, Phone, X, Youtube } from "lucide-react";
 import { MouseEvent, ReactNode, useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { siteImages } from "../data/images";
 import { churchInfo } from "../data/site";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 import ContactLink from "./ContactLink";
 import ExternalLink from "./ExternalLink";
-import { canonicalUrl, getPageMeta } from "../seo";
+import { Link, NavLink } from "./SiteLink";
+import { canonicalUrl, getPageMeta, normalizePath } from "../seo";
 import { prefersReducedMotion } from "../utils/motion";
 
 type LayoutProps = {
@@ -67,6 +68,7 @@ export default function Layout({ children }: LayoutProps) {
   const [open, setOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const location = useLocation();
+  const currentPath = normalizePath(location.pathname);
   const footerRef = useRevealOnScroll<HTMLElement>({ staggerChildren: true });
 
   useEffect(() => {
@@ -180,8 +182,8 @@ export default function Layout({ children }: LayoutProps) {
         >
           {primaryNavItems.map((item) => {
             const groupIsActive =
-              location.pathname === item.href ||
-              item.children?.some((child) => child.href.split("#")[0] === location.pathname);
+              currentPath === item.href ||
+              item.children?.some((child) => child.href.split("#")[0] === currentPath);
 
             if (!item.children) {
               return (

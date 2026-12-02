@@ -7,7 +7,7 @@ import {
   Coffee,
   MapPin,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import InnerHero from "../components/InnerHero";
 import ExternalLink from "../components/ExternalLink";
 import { beliefs, churchInfo } from "../data/site";
@@ -24,15 +24,15 @@ const missionPoints: readonly MissionPoint[] = [
 ];
 
 export default function Visit() {
-  const pageRef = useRevealGroup<HTMLElement>(".visit-reveal");
+  const pageRef = useRevealGroup<HTMLDivElement>(".visit-reveal");
 
   return (
-    <main className="visit-page" ref={pageRef}>
+    <div className="visit-page" ref={pageRef}>
       <InnerHero
         titleId="visit-title"
         kicker={{ ta: "வரவேற்கிறோம்", en: "I’m New" }}
         title={["A church home", <>where you can <em>belong.</em></>]}
-        lede="Whether this is your first time in church or you are looking for a Tamil Christian community, we would love to welcome you this Sunday."
+        lede="Whether this is your first time in church or you are looking for a Tamil Christian community, Christ Tamil Church would love to welcome you this Sunday."
         card={{
           ariaLabel: "This Sunday at Christ Tamil Church",
           icon: CalendarDays,
@@ -96,6 +96,6 @@ export default function Visit() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

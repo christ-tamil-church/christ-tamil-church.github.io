@@ -123,7 +123,7 @@ describe.runIf(featuredEvent)("featured event on the site", () => {
     // under the Sunday card instead (CSS picks one). Both go to the same place.
     const links = screen.getAllByRole("link", { name: new RegExp(event.title) });
     expect(links).toHaveLength(2);
-    for (const link of links) expect(link).toHaveAttribute("href", "/events#featured");
+    for (const link of links) expect(link).toHaveAttribute("href", "/events/#featured");
     // Label: "Sunday, Oct 11 · 10:30 AM", no "Featured Event".
     const notice = container.querySelector(".ctc-hero-notice") as HTMLElement;
     expect(notice).not.toHaveTextContent(/featured/i);

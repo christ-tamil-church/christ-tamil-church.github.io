@@ -1,5 +1,5 @@
 import { ArrowRight, type LucideIcon } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "./SiteLink";
 import { formatStep } from "../utils/format";
 
 export type RelatedLink = {

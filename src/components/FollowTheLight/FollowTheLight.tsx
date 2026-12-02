@@ -1,6 +1,6 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../SiteLink";
 import { ministryPathways } from "../../data/ministryPathways";
 import styles from "./FollowTheLight.module.css";
 

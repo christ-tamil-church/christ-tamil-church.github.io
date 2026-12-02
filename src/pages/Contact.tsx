@@ -1,4 +1,4 @@
-import { ArrowRight, Facebook, Instagram, Mail, Phone, Youtube } from "lucide-react";
+import { ArrowRight, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import InnerHero from "../components/InnerHero";
 import ContactLink from "../components/ContactLink";
 import ExternalLink from "../components/ExternalLink";
@@ -7,10 +7,10 @@ import { useRevealGroup } from "../hooks/useRevealGroup";
 import "./Contact.css";
 
 export default function Contact() {
-  const pageRef = useRevealGroup<HTMLElement>(".contact-reveal");
+  const pageRef = useRevealGroup<HTMLDivElement>(".contact-reveal");
 
   return (
-    <main className="contact-page" ref={pageRef}>
+    <div className="contact-page" ref={pageRef}>
       <InnerHero
         titleId="contact-title"
         kicker={{ ta: "தொடர்பு", en: "Contact" }}
@@ -24,7 +24,8 @@ export default function Contact() {
           title: "We’re here to help.",
           details: [
             { icon: Phone, text: <ContactLink kind="phone">Call {churchInfo.contact.phone}</ContactLink> },
-            { icon: Mail, text: <ContactLink kind="email">{churchInfo.contact.email}</ContactLink> }
+            { icon: Mail, text: <ContactLink kind="email">{churchInfo.contact.email}</ContactLink> },
+            { icon: MapPin, text: `${churchInfo.address.short} ${churchInfo.address.zip}` }
           ],
           link: { label: "Get directions", href: churchInfo.address.directionsUrl }
         }}
@@ -49,6 +50,6 @@ export default function Contact() {
           </ExternalLink>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

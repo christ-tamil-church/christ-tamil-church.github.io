@@ -5,8 +5,8 @@ import { latestVideo, videoSummary, videoUploadDate } from "./data/latestVideo";
 import { churchInfo } from "./data/site";
 
 // The one place the public domain lives. Canonical URLs, Open Graph tags,
-// structured data, and sitemap.xml are all built from it. When the new site
-// moves to christtamilchurch.com, change this line and public/CNAME together.
+// structured data, and sitemap.xml are all built from it. If the domain ever
+// changes, change this line and public/CNAME together.
 export const siteUrl = "https://christtamilchurch.com";
 
 export const siteName = "Christ Tamil Church Chicago";
@@ -37,7 +37,7 @@ const clayPotMeta = Object.fromEntries(
 export const pageMeta = {
   "/": {
     title: "Christ Tamil Church – Tamil Church in Chicago (Downers Grove)",
-    description: `A Tamil Christian church family serving Chicago and the surrounding suburbs. Join us ${sunday} at ${churchInfo.address.short}.`
+    description: `Christ Tamil Church is a Tamil Christian church family serving Chicago and its suburbs. Join us ${sunday} at ${churchInfo.address.short}.`
   },
   "/visit": {
     label: "Plan Your Visit",
@@ -121,10 +121,17 @@ export function normalizePath(pathname: string) {
   return pathname.replace(/\/+$/, "") || "/";
 }
 
+/** "/visit#mission" → "/visit/#mission": the form GitHub Pages serves without a redirect. */
+export function trailingSlash(href: string) {
+  if (!href.startsWith("/")) return href;
+  const suffix = href.match(/[?#].*$/)?.[0] ?? "";
+  const path = normalizePath(href.slice(0, href.length - suffix.length));
+  return `${path === "/" ? "/" : `${path}/`}${suffix}`;
+}
+
 /** Canonical URLs use a trailing slash because each route is built as <route>/index.html. */
 export function canonicalUrl(path: string) {
-  const normalized = normalizePath(path);
-  return `${siteUrl}${normalized === "/" ? "/" : `${normalized}/`}`;
+  return `${siteUrl}${trailingSlash(normalizePath(path))}`;
 }
 
 export function getPageMeta(pathname: string): PageMeta {
@@ -179,6 +186,7 @@ export function structuredData(pathname: string) {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       name: siteName,
+      alternateName: "Christ Tamil Church",
       url: `${siteUrl}/`,
       inLanguage: ["en", "ta"],
       publisher: { "@id": churchId }

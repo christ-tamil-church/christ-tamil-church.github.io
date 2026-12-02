@@ -142,7 +142,7 @@ The homepage hero is the master pattern (see `src/pages/Home.tsx`):
    The homepage wording is weekly content (see "Weekly homepage content"
    below), never hardcoded in `Home.tsx`.
 3. **Lede** (`.ctc-hero-lede`): 1–2 sentences of visitor-focused copy. On the
-   homepage each sentence is its own line ("Join us this Sunday." /
+   homepage each sentence is its own line ("Join us this Sunday at Christ Tamil Church." /
    "We'd love to welcome you and your family.") and never wraps.
 4. **One primary CTA** — never a pair of competing buttons in a hero.
 5. Optional full-bleed photo with a white wash gradient

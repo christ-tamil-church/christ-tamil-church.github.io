@@ -2,7 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { churchInfo } from "../../src/data/site";
-import { canonicalUrl, notFoundMeta, pageMeta } from "../../src/seo";
+import { canonicalUrl, normalizePath, notFoundMeta, pageMeta } from "../../src/seo";
 import { renderApp } from "./renderApp";
 
 const headTags = `
@@ -28,20 +28,20 @@ describe("Layout header and navigation", () => {
     renderApp("/");
     const hrefs = within(primaryNav()).getAllByRole("link").map((link) => link.getAttribute("href"));
     for (const href of [
-      "/visit",
-      "/visit#mission",
-      "/visit#beliefs",
-      "/worship",
-      "/connect",
-      "/events",
-      "/connect#fellowship-hour",
-      "/grow",
-      "/grow/bible-study-prayer",
-      "/grow/sunday-school",
-      "/grow/kids-circle",
-      "/sermons",
-      "/serve",
-      "/contact"
+      "/visit/",
+      "/visit/#mission",
+      "/visit/#beliefs",
+      "/worship/",
+      "/connect/",
+      "/events/",
+      "/connect/#fellowship-hour",
+      "/grow/",
+      "/grow/bible-study-prayer/",
+      "/grow/sunday-school/",
+      "/grow/kids-circle/",
+      "/sermons/",
+      "/serve/",
+      "/contact/"
     ]) {
       expect(hrefs).toContain(href);
     }
@@ -54,14 +54,14 @@ describe("Layout header and navigation", () => {
       .map((link) => link.getAttribute("href") ?? "")
       .filter((href) => href.startsWith("/"));
     expect(internal.length).toBeGreaterThan(0);
-    for (const href of internal) expect(paths).toContain(href.split("#")[0]);
+    for (const href of internal) expect(paths).toContain(normalizePath(href.split("#")[0]));
   });
 
   it("marks the current section as active", () => {
-    renderApp("/grow/sunday-school");
+    renderApp("/grow/sunday-school/");
     const links = within(primaryNav()).getAllByRole("link");
-    const grow = links.find((link) => link.getAttribute("href") === "/grow");
-    const worship = links.find((link) => link.getAttribute("href") === "/worship");
+    const grow = links.find((link) => link.getAttribute("href") === "/grow/");
+    const worship = links.find((link) => link.getAttribute("href") === "/worship/");
     expect(grow).toHaveClass("active");
     expect(worship).not.toHaveClass("active");
   });
@@ -113,7 +113,7 @@ describe("Layout footer", () => {
     const footer = within(screen.getByRole("contentinfo"));
     expect(footer.getByRole("link", { name: churchInfo.contact.phone })).toHaveAttribute("href", churchInfo.contact.phoneHref);
     expect(footer.getByRole("link", { name: churchInfo.contact.email })).toHaveAttribute("href", churchInfo.contact.emailHref);
-    expect(footer.getByRole("link", { name: churchInfo.worship.schedule })).toHaveAttribute("href", "/worship");
+    expect(footer.getByRole("link", { name: churchInfo.worship.schedule })).toHaveAttribute("href", "/worship/");
     expect(footer.getByRole("link", { name: new RegExp(churchInfo.address.short) })).toHaveAttribute(
       "href",
       churchInfo.address.directionsUrl

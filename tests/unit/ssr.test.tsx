@@ -11,6 +11,10 @@ describe("server rendering", () => {
     expect(html).toContain("<h1");
     expect(html).toContain('id="main-content"');
     expect(html).toContain('class="site-header"');
+    expect(html.match(/<main\b/g)).toHaveLength(1);
+    // Internal links go straight to canonical URLs, not through a redirect.
+    const hrefs = [...html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)].map((match) => match[1]);
+    expect(hrefs.filter((href) => !href.endsWith("/"))).toEqual([]);
   });
 
   it("renders the not-found page for unknown paths", () => {

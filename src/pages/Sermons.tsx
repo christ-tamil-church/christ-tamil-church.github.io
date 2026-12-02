@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronUp, ExternalLink as ExternalLinkIcon, Headphones, Play, Search, VideoOff } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import SectionHeader from "../components/SectionHeader";
 import ExternalLink from "../components/ExternalLink";
 import { audioArchiveFirstYear, audioArchiveLastYear, audioArchivePath, preservedSermons } from "../data/audioArchive";

@@ -1,7 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { heroHeadline } from "../../src/data/site";
-import { legacyRedirects, pageMeta } from "../../src/seo";
+import { legacyRedirects, pageMeta, trailingSlash } from "../../src/seo";
 import { renderApp } from "./renderApp";
 
 // The h1 on each page. A change here is a visible content change, so update
@@ -57,7 +57,7 @@ describe("routes", () => {
 
   it.each(Object.entries(legacyRedirects))("redirects legacy %s to %s", (from, to) => {
     const { container } = renderApp(from);
-    expect(screen.getByTestId("location")).toHaveTextContent(to);
+    expect(screen.getByTestId("location")).toHaveTextContent(trailingSlash(to));
     const hash = to.split("#")[1];
     if (hash) expect(container.querySelector(`#${hash}`)).toBeInTheDocument();
   });
@@ -81,6 +81,7 @@ describe("homepage first-visitor essentials", () => {
     const main = within(container.querySelector("#main-content") as HTMLElement);
     expect(main.getAllByText(/10:30 AM/).length).toBeGreaterThan(0);
     const hrefs = Array.from(container.querySelectorAll("#main-content a")).map((a) => a.getAttribute("href"));
-    expect(hrefs).toContain("/visit");
+    expect(hrefs).toContain("/visit/");
+    expect(main.getByText(/Christ Tamil Church/)).toBeInTheDocument();
   });
 });

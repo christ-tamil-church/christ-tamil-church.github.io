@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import { ArrowRight, BookOpen, Church, Clock, Coffee, Globe2, HeartHandshake, MapPin, MicVocal, Music, School, UsersRound } from "lucide-react";
 import InnerHero from "../components/InnerHero";
 import SectionHeader from "../components/SectionHeader";

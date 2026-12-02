@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { Fragment } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import {
   clayPotPath,
   clayPotWritingPath,

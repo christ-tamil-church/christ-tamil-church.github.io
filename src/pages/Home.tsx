@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { type RefObject, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import ExternalLink from "../components/ExternalLink";
 import FeaturedEventTitle, { featuredEventLeadLabel } from "../components/FeaturedEventTitle";
 import FollowTheLight from "../components/FollowTheLight/FollowTheLight";
@@ -259,7 +259,7 @@ export default function Home() {
             {heroHeadline.secondLine && <span>{heroHeadline.secondLine}</span>}
           </h1>
           <p className="ctc-hero-lede">
-            <span>Join us this Sunday.</span>{" "}
+            <span>Join us this Sunday at Christ Tamil Church.</span>{" "}
             <span>We’d love to welcome you and your family.</span>
           </p>
           {/* On desktop "I'm New" moves to the photo's lower-right corner,
