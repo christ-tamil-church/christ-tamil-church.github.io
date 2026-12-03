@@ -68,8 +68,12 @@ export default function Layout({ children }: LayoutProps) {
   const [open, setOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const location = useLocation();
+  // The prerendered HTML knows no #hash, so the first render must not either.
+  const [activeHash, setActiveHash] = useState("");
   const currentPath = normalizePath(location.pathname);
   const footerRef = useRevealOnScroll<HTMLElement>({ staggerChildren: true });
+
+  useEffect(() => setActiveHash(location.hash), [location.hash]);
 
   useEffect(() => {
     setOpen(false);
@@ -245,7 +249,7 @@ export default function Layout({ children }: LayoutProps) {
                       to={child.href}
                       onClick={() => setOpen(false)}
                       className={({ isActive }) =>
-                        isActive && location.hash === hashOf(child.href)
+                        isActive && activeHash === hashOf(child.href)
                           ? "active"
                           : ""
                       }

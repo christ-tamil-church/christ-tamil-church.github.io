@@ -17,12 +17,13 @@ const ssrDir = join(root, "dist-ssr");
 
 process.env.NODE_ENV ??= "production";
 const server = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href);
-const { render, pageMeta, notFoundMeta, legacyRedirects, canonicalUrl, absoluteUrl, shareImage, siteName, siteUrl, structuredData } = server;
+const { render, pageMeta, notFoundMeta, legacyRedirects, canonicalUrl, absoluteUrl, shareImage, siteName, siteUrl, structuredData, trailingSlash } = server;
 
 const template = readFileSync(join(dist, "index.html"), "utf8");
+const rootMarker = '<div id="root"><!--app-html--></div>';
 const headPattern = /<!--seo-head-->[\s\S]*?<!--\/seo-head-->/;
-if (!headPattern.test(template) || !template.includes("<!--app-html-->")) {
-  throw new Error("dist/index.html is missing the <!--seo-head--> or <!--app-html--> markers.");
+if (!headPattern.test(template) || !template.includes(rootMarker)) {
+  throw new Error("dist/index.html is missing the <!--seo-head--> markers or the <div id=\"root\"><!--app-html--></div> root.");
 }
 
 const escapeAttr = (value) =>
@@ -57,10 +58,13 @@ function write(file, html) {
   writeFileSync(file, html);
 }
 
+// Indexable pages are stamped with their path so src/main.tsx knows it can
+// hydrate them; 404.html stands in for many URLs, so it is not.
 function pageHtml(path, meta, options) {
+  const stamp = options.indexable ? ` data-prerendered="${trailingSlash(path)}"` : "";
   return template
-    .replace(headPattern, headFor(path, meta, options))
-    .replace("<!--app-html-->", render(path));
+    .replace(headPattern, () => headFor(path, meta, options))
+    .replace(rootMarker, () => `<div id="root"${stamp}>${render(path)}</div>`);
 }
 
 const routes = Object.keys(pageMeta);

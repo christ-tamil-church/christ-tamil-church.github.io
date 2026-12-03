@@ -1,6 +1,6 @@
 // Build-time entry used by scripts/prerender.mjs to write static HTML for each
 // route, so search engines and link previews see real content and metadata.
-// The browser still starts from src/main.tsx and renders the app afresh.
+// src/main.tsx hydrates that HTML, so the first browser render must match it.
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
@@ -27,5 +27,6 @@ export {
   shareImage,
   siteName,
   siteUrl,
-  structuredData
+  structuredData,
+  trailingSlash
 } from "./seo";

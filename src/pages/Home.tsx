@@ -4,7 +4,7 @@ import {
   Clock,
   MapPin,
 } from "lucide-react";
-import { type RefObject, useCallback, useEffect, useRef } from "react";
+import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "../components/SiteLink";
 import ExternalLink from "../components/ExternalLink";
@@ -133,9 +133,21 @@ function WeeklyVerse({ className = "" }: { className?: string }) {
 // directly, never through React state: showing it used to re-render the
 // whole homepage mid-way through the hero → Worship light sweep, which was
 // the one visible hitch in the sequence on phones.
-function StickySundayBar({ fabRef }: { fabRef: RefObject<HTMLDivElement> }) {
-  // No document.body while prerendering at build time.
-  if (typeof document === "undefined") return null;
+//
+// The bar lives in document.body, outside the prerendered HTML, so it mounts
+// just after hydration (re-rendering only itself). By then a chapter may
+// already be active, so it starts from `shownRef`.
+function StickySundayBar({ fabRef, shownRef }: {
+  fabRef: RefObject<HTMLDivElement>;
+  shownRef: RefObject<boolean>;
+}) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    fabRef.current?.classList.toggle("is-visible", Boolean(shownRef.current));
+  }, [mounted, fabRef, shownRef]);
+
+  if (!mounted) return null;
   return createPortal(
     <div className="ctc-sunday-fab" ref={fabRef}>
       <div className="ctc-sunday-fab-time">
@@ -160,7 +172,9 @@ export default function Home() {
   // The hero is Follow the Light's opening chapter; the Sunday FAB appears
   // once any later chapter (or the footer) is the one in view.
   const fabRef = useRef<HTMLDivElement>(null);
+  const fabShownRef = useRef(false);
   const onActiveChange = useCallback((index: number) => {
+    fabShownRef.current = index > 0;
     fabRef.current?.classList.toggle("is-visible", index > 0);
   }, []);
   const homeRef = useRef<HTMLDivElement | null>(null);
@@ -286,7 +300,7 @@ export default function Home() {
 
   return (
     <>
-      <StickySundayBar fabRef={fabRef} />
+      <StickySundayBar fabRef={fabRef} shownRef={fabShownRef} />
       <div className="ctc-light-shell">
       <div className="ctc-spine" ref={spineRef} aria-hidden="true" />
       <div className="ctc-comet" ref={cometRef} aria-hidden="true" />

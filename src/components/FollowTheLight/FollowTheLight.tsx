@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "../SiteLink";
 import { ministryPathways } from "../../data/ministryPathways";
@@ -32,17 +32,17 @@ type FollowTheLightProps = {
 };
 
 function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(
-    // false while prerendering at build time; the client re-reads it on mount.
-    () => typeof window !== "undefined" && window.matchMedia(query).matches
-  );
-  useEffect(() => {
+  const subscribe = useCallback((onChange: () => void) => {
     const list = window.matchMedia(query);
-    const onChange = () => setMatches(list.matches);
     list.addEventListener("change", onChange);
     return () => list.removeEventListener("change", onChange);
   }, [query]);
-  return matches;
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    // While prerendering, and for the hydrating render that must match it.
+    () => false
+  );
 }
 
 export default function FollowTheLight({ opening, onActiveChange }: FollowTheLightProps) {

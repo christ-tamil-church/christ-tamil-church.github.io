@@ -18,7 +18,22 @@ const writings: readonly ClayPotWriting[] = clayPotWritings;
 
 // A note number may appear more than once (Hebrews 10:1 is cited twice), so
 // only its first reference carries the id the note links back to.
-function Inline({ parts, seen }: { parts: readonly ClayPotInline[]; seen?: Set<number> }) {
+// Worked out from the data, not while rendering, so every render agrees.
+function firstReferences(body: readonly ClayPotBlock[]) {
+  const seen = new Set<number>();
+  const firsts = new Set<ClayPotInline>();
+  for (const block of body) {
+    if (block.kind === "list" || block.kind === "lines") continue;
+    for (const part of block.content) {
+      if (typeof part === "string" || !("note" in part) || seen.has(part.note)) continue;
+      seen.add(part.note);
+      firsts.add(part);
+    }
+  }
+  return firsts;
+}
+
+function Inline({ parts, firsts }: { parts: readonly ClayPotInline[]; firsts?: Set<ClayPotInline> }) {
   return <>{parts.map((part, index) => {
     if (typeof part === "string") return <Fragment key={index}>{part}</Fragment>;
     if ("em" in part) return <em key={index}>{part.em}</em>;
@@ -29,8 +44,7 @@ function Inline({ parts, seen }: { parts: readonly ClayPotInline[]; seen?: Set<n
         </ExternalLink>
       );
     }
-    const first = seen ? !seen.has(part.note) : false;
-    seen?.add(part.note);
+    const first = firsts?.has(part) ?? false;
     return (
       <sup key={index} className="cp-ref">
         <a href={`#cp-note-${part.note}`} id={first ? `cp-ref-${part.note}` : undefined} aria-label={`Note ${part.note}`}>{part.note}</a>
@@ -39,10 +53,10 @@ function Inline({ parts, seen }: { parts: readonly ClayPotInline[]; seen?: Set<n
   })}</>;
 }
 
-function Block({ block, seen }: { block: ClayPotBlock; seen: Set<number> }) {
+function Block({ block, firsts }: { block: ClayPotBlock; firsts: Set<ClayPotInline> }) {
   if (block.kind === "list") return <ul>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
   if (block.kind === "lines") return <p className="cp-lines">{block.lines.map((line) => <span key={line}>{line}</span>)}</p>;
-  return <p><Inline parts={block.content} seen={seen} /></p>;
+  return <p><Inline parts={block.content} firsts={firsts} /></p>;
 }
 
 function IssueLink({ writing, direction }: { writing: ClayPotWriting; direction: "older" | "newer" }) {
@@ -64,7 +78,7 @@ export default function ClayPotArticle({ slug }: { slug: string }) {
   const writing = writings[index];
   const newer = writings[index - 1];
   const older = writings[index + 1];
-  const seen = new Set<number>();
+  const firsts = firstReferences(writing.body);
 
   return (
     <div className="cp-page">
@@ -92,7 +106,7 @@ export default function ClayPotArticle({ slug }: { slug: string }) {
 
         <div className="cp-shell cp-article-body">
           <div className={`cp-prose cp-prose-${writing.language}`} lang={writing.language}>
-            {writing.body.map((block, blockIndex) => <Block key={blockIndex} block={block} seen={seen} />)}
+            {writing.body.map((block, blockIndex) => <Block key={blockIndex} block={block} firsts={firsts} />)}
             <p className="cp-signoff">{writing.author}</p>
           </div>
 

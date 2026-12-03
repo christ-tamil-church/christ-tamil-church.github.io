@@ -24,13 +24,16 @@ The production base path is `/`.
 in `src/seo.ts` (`pageMeta`) with that page's title, description, canonical URL,
 Open Graph tags, JSON-LD, and rendered body. It also writes `sitemap.xml`,
 `robots.txt`, a `noindex` `404.html`, and meta-refresh pages for
-`legacyRedirects`. The browser still mounts the app with `createRoot`.
+`legacyRedirects`. Each page's
+`#root` is stamped `data-prerendered="<path>"`; `src/main.tsx` hydrates it when
+the stamp matches the URL and otherwise (dev, `404.html`) uses `createRoot`.
 
 - To add a page, add its metadata to `pageMeta` in `src/seo.ts` and its
   component to `pages` in `src/App.tsx`. TypeScript fails the build until both
   exist, so every page is prerendered and listed in the sitemap.
 - Code that runs during render must not touch `window` or `document` (do it in
-  effects), because pages are rendered in Node at build time.
+  effects), because pages are rendered in Node at build time. The first browser
+  render must match that HTML; `tests/unit/hydration.test.tsx` checks it.
 - The public domain is `siteUrl` in `src/seo.ts`; change it with
   `public/CNAME` if the domain ever changes.
 - Link to pages with `Link`/`NavLink` from `src/components/SiteLink.tsx`, not
