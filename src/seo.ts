@@ -148,7 +148,9 @@ const churchId = `${siteUrl}/#church`;
 
 function churchSchema() {
   return {
-    "@type": "Church",
+    // schema.org's Church is only a place; foundingDate, email, knowsLanguage,
+    // areaServed and being a publisher belong to Organization.
+    "@type": ["Church", "Organization"],
     "@id": churchId,
     name: siteName,
     alternateName: ["Christ Tamil Church", "CTC Chicago"],

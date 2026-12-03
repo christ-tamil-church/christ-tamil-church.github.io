@@ -18,7 +18,7 @@ import {
 const paths = Object.keys(pageMeta) as Array<keyof typeof pageMeta>;
 
 type Graph = { "@context": string; "@graph": Array<Record<string, unknown>> };
-const nodeOfType = (data: Graph, type: string) => data["@graph"].find((node) => node["@type"] === type);
+const nodeOfType = (data: Graph, type: string) => data["@graph"].find((node) => [node["@type"]].flat().includes(type));
 
 describe("normalizePath", () => {
   it.each([
@@ -137,6 +137,8 @@ describe("structuredData", () => {
     const data = structuredData("/") as Graph;
     expect(data["@context"]).toBe("https://schema.org");
     const church = nodeOfType(data, "Church");
+    // Both: a place to visit, and the organization that publishes the site.
+    expect(church?.["@type"]).toEqual(["Church", "Organization"]);
     expect(church).toMatchObject({
       "@id": `${siteUrl}/#church`,
       url: `${siteUrl}/`,
