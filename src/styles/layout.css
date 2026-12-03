@@ -147,8 +147,8 @@
 .footer.footer-flow h3,
 .app-shell:has(.ctc-home) .footer.footer-flow h3 {
   margin: 0 0 16px;
-  color: var(--gold-hover);
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  color: var(--gold-soft);
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.24em;

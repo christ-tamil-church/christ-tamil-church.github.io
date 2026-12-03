@@ -30,7 +30,7 @@
   justify-content: center;
   gap: 6px 14px;
   margin: 0;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-family: var(--font-mono);
   font-size: .75rem;
   font-weight: 800;
@@ -49,7 +49,7 @@
 }
 
 .ctc-events-row-category {
-  color: var(--gold);
+  color: var(--gold-text);
   font-family: var(--font-mono);
   font-size: .7rem;
   font-weight: 800;
@@ -172,7 +172,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-size: .88rem;
   font-weight: 800;
   text-decoration: none;

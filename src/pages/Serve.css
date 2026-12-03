@@ -38,7 +38,7 @@
 
 .ctc-serve-eyebrow {
   margin: 0 0 16px;
-  color: var(--gold);
+  color: var(--gold-text);
   font-family: var(--font-mono);
   font-size: .7rem;
   font-weight: 800;
@@ -83,7 +83,7 @@
 }
 
 .ctc-serve-partner a:hover {
-  color: var(--green-deep);
+  color: var(--green-text);
   text-decoration-color: currentColor;
 }
 
@@ -105,7 +105,7 @@
 }
 
 .ctc-serve-story cite {
-  color: var(--green-deep);
+  color: var(--green-text);
   font-family: var(--font-mono);
   font-size: .68rem;
   font-style: normal;
@@ -160,7 +160,7 @@
 }
 
 .ctc-serve-way-number {
-  color: var(--gold);
+  color: var(--gold-text);
   font-family: var(--font-mono);
   font-size: .72rem;
   font-weight: 800;
@@ -179,7 +179,7 @@
 }
 
 .ctc-serve-way:hover h3 {
-  color: var(--green-deep);
+  color: var(--green-text);
   font-style: italic;
 }
 

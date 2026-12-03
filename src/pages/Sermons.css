@@ -6,10 +6,10 @@
 
 .sermons-hero-copy { display: grid; justify-items: start; gap: 22px; max-width: 760px; }
 .sermons-hero-kicker { display: inline-flex; align-items: flex-start; gap: 10px; }
-.sermons-hero-kicker span[lang="ta"] { color: var(--green-deep); font-family: var(--font-tamil); font-size: clamp(1.34rem, 2.5vw, 2.08rem); font-weight: 500; line-height: 1.1; }
+.sermons-hero-kicker span[lang="ta"] { color: var(--green-text); font-family: var(--font-tamil); font-size: clamp(1.34rem, 2.5vw, 2.08rem); font-weight: 500; line-height: 1.1; }
 .sermons-hero-kicker small { display: inline-flex; align-items: center; min-height: 28px; border: 1px solid rgba(140, 198, 62, .24); border-radius: var(--radius-pill); padding: 0 10px; background: rgba(255, 255, 255, .72); color: var(--muted); font-size: .72rem; font-weight: 500; letter-spacing: .2em; line-height: 1; text-transform: uppercase; }
 .sermons-hero h1 { margin: 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(3.4rem, 6vw, 6.5rem); font-weight: 300; letter-spacing: -.035em; line-height: .94; }
-.sermons-hero h1 em { color: var(--green-deep); font-weight: 300; }
+.sermons-hero h1 em { color: var(--green-accent); font-weight: 300; }
 .sermons-hero-copy > p { max-width: 52ch; margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
 
 /* Hero entrance: the copy rises in sequence, then "Moments remembered." resolves out of a soft blur, like a memory coming into focus. */
@@ -27,7 +27,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-weight: 700;
 }
 
@@ -62,12 +62,12 @@
 .sermons-latest-copy { display: grid; justify-items: start; gap: 18px; }
 .sermons-latest-copy .eyebrow { margin-bottom: 0; }
 .sermons-latest-copy h2 { display: grid; gap: 12px; margin: 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 3.15rem); font-weight: 300; letter-spacing: -.02em; line-height: 1.04; }
-.sermons-latest-detail { color: var(--green-deep); font-size: .62em; font-style: italic; letter-spacing: -.01em; line-height: 1.2; }
+.sermons-latest-detail { color: var(--green-text); font-size: .62em; font-style: italic; letter-spacing: -.01em; line-height: 1.2; }
 .sermons-latest-copy time { color: var(--primary); font-family: var(--font-body); font-size: .72rem; font-weight: 650; letter-spacing: .16em; line-height: 1.4; text-transform: uppercase; }
 .sermons-latest-copy p { display: -webkit-box; overflow: hidden; max-width: 46ch; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
-.sermons-latest-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--clay-dark); font-weight: 650; }
+.sermons-latest-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--gold-text); font-weight: 650; }
 .sermons-latest-link svg { transition: transform var(--motion-fast) var(--ease-out); }
-.sermons-latest-link:hover { color: #7d5c26; }
+.sermons-latest-link:hover { color: var(--primary); }
 .sermons-latest-link:hover svg { transform: translate(3px, -3px); }
 .sermons-latest-link:focus-visible { border-radius: 4px; outline: 2px solid var(--primary); outline-offset: 4px; }
 
@@ -139,7 +139,7 @@
 .sermons-playlists { display: grid; gap: clamp(70px, 8vw, 104px); }
 .sermons-playlist-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .sermons-playlist-heading .section-header { margin-bottom: 0; }
-.sermons-playlist-heading > button { display: inline-flex; align-items: center; flex: none; gap: 7px; padding-bottom: 6px; border: 0; background: transparent; color: var(--clay-dark); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
+.sermons-playlist-heading > button { display: inline-flex; align-items: center; flex: none; gap: 7px; padding-bottom: 6px; border: 0; background: transparent; color: var(--gold-text); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
 .sermons-playlist-heading > button svg { transition: transform var(--motion-fast) var(--ease-out); }
 .sermons-playlist-heading > button:hover svg { transform: translateY(2px); }
 .sermons-playlist-heading > button:focus-visible { border-radius: 4px; outline: 2px solid var(--primary); outline-offset: 4px; }
@@ -169,7 +169,7 @@
 .sermons-card-meta small,
 .sermons-card-meta time { font-size: .67rem; font-weight: 650; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
 .sermons-card-meta small { overflow: hidden; color: var(--primary); text-overflow: ellipsis; white-space: nowrap; }
-.sermons-card-meta time { display: inline-flex; align-items: center; color: var(--faint); }
+.sermons-card-meta time { display: inline-flex; align-items: center; color: var(--muted); }
 .sermons-card-meta time::before { width: 3px; height: 3px; margin-right: 10px; border-radius: 50%; background: var(--gold); content: ""; }
 .sermons-video-title { display: -webkit-box; overflow: hidden; color: var(--ink); font-family: var(--font-body); font-size: 1rem; font-weight: 550; line-height: 1.42; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .sermons-result-count { margin-bottom: 28px; color: var(--ink); font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.35rem); }

@@ -17,7 +17,7 @@ body .pathway-marker-copy {
 }
 
 body .pathway-marker .pathway-marker-copy > span[lang="ta"] {
-  color: var(--green-deep);
+  color: var(--green-text);
   font-family: "Noto Serif Tamil", Georgia, serif;
   font-size: clamp(1.65rem, 2.8vw, 2.25rem);
   font-weight: 400;

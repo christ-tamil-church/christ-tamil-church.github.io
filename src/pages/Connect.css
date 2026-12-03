@@ -29,7 +29,7 @@
   gap: 12px;
   width: max-content;
   margin: 0 0 18px;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-family: var(--font-mono);
   font-size: .72rem;
   font-weight: 800;
@@ -70,7 +70,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-weight: 800;
   text-decoration: none;
 }
@@ -225,7 +225,7 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   background: rgba(255, 255, 255, .72);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
@@ -249,7 +249,7 @@
 }
 
 .connect-tradition-list article:hover h3 {
-  color: var(--green-deep);
+  color: var(--green-text);
   font-style: italic;
   transform: translateX(6px);
 }

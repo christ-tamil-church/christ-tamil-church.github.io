@@ -173,13 +173,13 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-weight: 600;
   text-decoration: none;
 }
 
 .cp-text-link:hover {
-  color: #7d5c26;
+  color: var(--primary);
 }
 
 /* ---------- Nameplate (index hero) ---------- */
@@ -641,7 +641,7 @@
 }
 
 .cp-prose li::marker {
-  color: var(--clay-dark);
+  color: var(--gold-text);
 }
 
 .cp-prose a {
@@ -665,7 +665,7 @@
   display: inline-block;
   min-width: 1.4em;
   padding: 0 .15em;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-family: var(--font-body);
   font-size: .72em;
   font-weight: 600;
@@ -732,7 +732,7 @@
 }
 
 .cp-notes li::marker {
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-weight: 600;
 }
 

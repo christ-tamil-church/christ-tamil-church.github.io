@@ -51,7 +51,7 @@ body .inner-hero h1.inner-hero-title:not(.is-lined) {
 }
 
 .inner-hero-title em {
-  color: var(--green-deep);
+  color: var(--green-accent);
   font-family: inherit;
   font-weight: inherit;
 }
@@ -226,7 +226,7 @@ body .inner-hero h1.inner-hero-title:not(.is-lined) {
   gap: 8px;
   min-height: 44px;
   margin-top: 6px;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-weight: 800;
   text-decoration: none;
 }

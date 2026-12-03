@@ -137,7 +137,7 @@ layering another timeout or lock onto it.
   station for going back.
 - Aura scale grows from `0.45` to `1.45`; opacity from `0.35` to `0.85`.
 - Headline: `--font-display`, weight 300, `--text-hero`, line-height `0.94`.
-  Supporting UI: `--font-body`. Accent `--green-deep`; CTA `--clay-dark`.
+  Supporting UI: `--font-body`. Accent `--green-accent`; text CTA `--gold-text`.
 - No bounce, spring, looping ornament, or React render loop.
 
 Chapters are centred in the space **below the floating header**: Home.tsx

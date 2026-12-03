@@ -55,9 +55,12 @@ parallel palette. The working set:
 | `--primary` | `#153d2b` | Deep forest green — primary surfaces, footer accents |
 | `--muted` | `#59635c` | Body copy (muted green-grey) |
 | `--faint` | `#8a9183` | Meta, captions |
-| `--green-deep` | `#6ba52c` | Accent green — accent words, icons, citations |
+| `--green-deep` | `#6ba52c` | Accent green — icons, rules, decoration. Not for text |
+| `--green-accent` | `#578a20` | Large headline accent words only (3:1 or better) |
+| `--green-text` | `#4a7a18` | Small green text: Tamil kickers, meta, citations (4.5:1 or better) |
 | `--light` | `#8dc63f` | Bright leaf green — dots, glints, rail accents |
-| `--gold` | `#b99045` | Brass gold — eyebrows, small labels. A spice, never a flood |
+| `--gold` | `#b99045` | Brass gold — rules and icons. A spice, never a flood. Not for text |
+| `--gold-text` | `#7d5c26` | Gold text: eyebrows, row numbers, text links (4.5:1 or better) |
 | `--clay-dark` | `#96702f` | Bronze — primary CTA fill (white text) |
 | `--sage` | `#edf3ea` | Sage band / inset panels |
 | `--canvas` | `#faf6ea` | Warm cream band |
@@ -85,8 +88,8 @@ former `--ql-*` palette has been replaced by the canonical tokens above.
 - **Imagery is warm** — golden natural light, real congregation photos.
   Slight saturation bump on hover (`saturate(1.03–1.06)`); never cold or B&W.
 - **Contrast is non-negotiable.** Body text ≥ 4.5:1 against its band. Small
-  colored labels use the deep variants (`--primary`, `--clay-dark`), not the
-  bright accents (`--light`, `--green-deep` are for large/decorative use).
+  colored text uses `--gold-text`, `--green-text` or `--primary`, never the
+  bright accents (`--gold`, `--light`, `--green-deep` are decorative only).
 
 ## 4. Typography
 
@@ -95,14 +98,14 @@ former `--ql-*` palette has been replaced by the canonical tokens above.
 | Display / hero headline | Fraunces 300–600 | `clamp(3.8rem, 7.4vw, 7.65rem)` desktop, `clamp(3.2rem, 15vw, 5rem)` ≤620px; tight leading 0.94–1.05, `letter-spacing: -0.02…-0.035em` |
 | Section headline (h2) | Fraunces 300–500 | `clamp(30px, 4.4vw, 56px)`, line-height ~1.04 |
 | Body / UI / buttons | Space Grotesk 300–600 | 16–17px body, line-height 1.6; buttons use the stronger available weights |
-| Eyebrow / kicker / cite | Space Grotesk or the `--font-mono` fallback stack | 11–12px, uppercase, `letter-spacing: .16–.24em`, color `--gold` (eyebrows) or `--green-deep` (citations) |
+| Eyebrow / kicker / cite | Space Grotesk or the `--font-mono` fallback stack | 11–12px, uppercase, `letter-spacing: .16–.24em`, color `--gold-text` (eyebrows) or `--green-text` (citations) |
 | Tamil display & Scripture | Noto Serif Tamil 300/400, italic 400 | Always `lang="ta"`, `letter-spacing: 0`, line-height ≥1.28 (vowel signs sit above and below). Size ~0.85× the Latin display size it replaces, since Tamil reads larger. **Upright = welcome/headline voice; italic = Scripture voice** (plus the one accent word). |
 | Tamil UI labels | Catamaran 300–800 | Sentence case, minimal tracking; pair with an English small-caps reference badge (see hero kicker) |
 
 Patterns:
 
 - **Accent word:** the final/subject word of a display headline may be colored
-  `--green-deep` (optionally italic Fraunces).
+  `--green-accent` (optionally italic Fraunces).
 - **Tamil first:** where scripture leads a page, the Tamil phrase leads and the
   reference sits in a small pill badge (see `.ctc-hero-kicker`). Scripture
   quotes are Tamil (Noto Serif Tamil italic) with the English reference in
@@ -198,7 +201,7 @@ Rounded **pill** is the sitewide button shape (`border-radius: var(--radius-pill
   `rgba(255,255,255,0.86)` fill, `--line` hairline border, ink text;
   hover: lime-wash fill, green text, `-2px` lift.
 - **Tertiary — arrow text link** (shipping as `.ctc-featured-directions` on
-  the Events page): strong-weight Space Grotesk in `--clay-dark`, trailing
+  the Events page): strong-weight Space Grotesk in `--gold-text`, trailing
   `ArrowRight` (lucide) that slides `3px` on hover.
 - **Round icon action** (shipping as `.ctc-hero-card a.ctc-hero-card-directions`,
   the map pin, and `.ctc-hero-card-event-go`, the event arrow): a 44px circle
@@ -249,20 +252,20 @@ share one anatomy so they read as a set:
 ### 6.4 Section header
 
 Eyebrow + headline + optional one-sentence support text (component:
-`src/components/SectionHeader.tsx`). Eyebrow is mono uppercase gold; bilingual
+`src/components/SectionHeader.tsx`). Eyebrow is mono uppercase `--gold-text`; bilingual
 eyebrows use "English · தமிழ்" separated by a middot.
 
 ### 6.5 Row list (editorial ministry list, `.home-teaser-ministry-*`)
 
 For "ways to belong"-style indexes: hairline-separated rows of
-`index (mono gold) · lucide icon (green) · Fraunces title · muted meta`;
+`index (mono, --gold-text) · lucide icon (green) · Fraunces title · muted meta`;
 hover indents the row 12px and turns the title italic green. Prefer this over
 card grids for lists of links.
 
 ### 6.6 Verse / pull-quote block (`.home-teaser-verse`)
 
 Sage panel, italic Fraunces quote in ink `clamp(22px, 3vw, 30px)`, mono
-uppercase citation in `--green-deep`. Scripture is quoted directly and cited
+uppercase citation in `--green-text`. Scripture is quoted directly and cited
 inline (e.g. `Matthew 11:28`).
 
 ### 6.7 Iconography

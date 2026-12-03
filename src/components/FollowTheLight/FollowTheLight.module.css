@@ -382,7 +382,7 @@
 }
 
 .accent {
-  color: var(--ftl-green-deep);
+  color: var(--green-accent);
   font-style: italic;
 }
 
@@ -458,7 +458,7 @@
   gap: 8px;
   min-height: 44px;
   white-space: nowrap;
-  color: var(--clay-dark, #96702f);
+  color: var(--gold-text);
   font-family: var(--font-body, "Space Grotesk", system-ui, sans-serif);
   font-size: 14px;
   font-weight: 700;
@@ -633,7 +633,7 @@
 }
 
 .railStopActive .railLabel [lang="ta"] {
-  color: var(--ftl-green-deep);
+  color: var(--green-text);
 }
 
 .rail:hover .railLabel,
@@ -650,7 +650,7 @@
   font-size: 11px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ftl-green-deep);
+  color: var(--green-text);
 }
 
 .act {

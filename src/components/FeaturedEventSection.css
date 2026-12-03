@@ -191,7 +191,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 14px;
-  color: var(--clay-dark);
+  color: var(--gold-text);
   font-size: 0.94rem;
   font-weight: 800;
   text-decoration: none;
@@ -232,7 +232,7 @@
 }
 
 .ctc-featured-ask a:hover {
-  color: var(--green-deep);
+  color: var(--green-text);
 }
 
 .ctc-featured a:focus-visible {

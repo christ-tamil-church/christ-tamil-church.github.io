@@ -236,6 +236,8 @@ export default function Home() {
             aria-hidden="true"
             width="1672"
             height="941"
+            // React 18 only passes this through in lowercase, which its types omit.
+            {...{ fetchpriority: "high" }}
             style={{ objectPosition: siteImages.heroBackground.objectPosition }}
           />
         </picture>
