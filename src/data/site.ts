@@ -94,8 +94,9 @@ export const featuredEvent: FeaturedEvent | null = {
   directionsUrl: churchInfo.address.directionsUrl,
   summary:
     "Join us for Sunday worship this Advent as we hear God’s word of comfort and prepare our hearts for the coming of Christ, the light of the world.",
-  flyer: null,
-  flyerAlt: ""
+  flyer: siteImages.featuredEventFlyer,
+  flyerAlt:
+    "\"Peace to His People\" flyer, Mark 1:1-8, Sunday Communion Service: Jesus as a shepherd leads His sheep down a desert path toward a green, sunlit valley, with a Tamil verse on a parchment banner. From Judgment to Restoration, Led by the Shepherd of Peace. Sunday, December 6, 2026, 10:30 AM CST, Christ Tamil Church Chicago, Downers Grove, IL 60516."
 };
 
 export type ChurchEvent = {
