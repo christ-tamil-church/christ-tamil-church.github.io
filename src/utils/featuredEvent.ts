@@ -2,6 +2,11 @@ import type { FeaturedEvent } from "../data/site";
 
 const CHURCH_TIME_ZONE = "America/Chicago";
 
+/** The RSVP button's wording. */
+export function featuredEventRsvpLabel(event: FeaturedEvent) {
+  return event.rsvpLabel ?? "Let us know you’re coming";
+}
+
 /** Today's calendar date at the church, as YYYY-MM-DD. */
 export function todayInChicago(now = new Date()) {
   // en-CA formats dates as YYYY-MM-DD.
@@ -42,6 +47,21 @@ export function formatEventDateShort({ startsOn, endsOn }: FeaturedEvent) {
   const sameMonth = startsOn.slice(0, 7) === endsOn.slice(0, 7);
   const end = sameMonth ? format(endsOn, { day: "numeric" }) : format(endsOn, { month: "short", day: "numeric" });
   return `${format(startsOn, { month: "short", day: "numeric" })} – ${end}`;
+}
+
+/**
+ * "5 days to go", "Tomorrow", "Today", or "Happening now" partway through a
+ * multi-day event. Null once it is over.
+ */
+export function countdownLabel({ startsOn, endsOn }: FeaturedEvent, todayIso: string) {
+  if (todayIso > endsOn) return null;
+  if (todayIso > startsOn) return "Happening now";
+  const days = Math.round(
+    (Date.parse(`${startsOn}T00:00:00Z`) - Date.parse(`${todayIso}T00:00:00Z`)) / 86_400_000
+  );
+  if (days === 0) return "Today";
+  if (days === 1) return "Tomorrow";
+  return `${days} days to go`;
 }
 
 /** The pieces of the start date, for the lettered placeholder poster. */

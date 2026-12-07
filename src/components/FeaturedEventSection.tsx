@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { churchInfo, type FeaturedEvent } from "../data/site";
-import { eventDateParts, formatEventDateLong } from "../utils/featuredEvent";
+import { eventDateParts, featuredEventRsvpLabel, formatEventDateLong } from "../utils/featuredEvent";
 import ContactLink from "./ContactLink";
 import ExternalLink from "./ExternalLink";
 import FeaturedEventTitle, { featuredEventTitleText } from "./FeaturedEventTitle";
@@ -99,6 +99,12 @@ export default function FeaturedEventSection({ event }: { event: FeaturedEvent }
 
           <div className="ctc-featured-body">
             <p>{event.summary}</p>
+            {event.rsvpUrl ? (
+              <ExternalLink className="ctc-featured-rsvp" href={event.rsvpUrl} newTabNote>
+                {featuredEventRsvpLabel(event)}
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </ExternalLink>
+            ) : null}
             <ExternalLink className="ctc-featured-directions" href={event.directionsUrl} newTabNote>
               Get directions
               <ArrowRight size={16} aria-hidden="true" />

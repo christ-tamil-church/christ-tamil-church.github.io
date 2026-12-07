@@ -74,29 +74,41 @@ export type FeaturedEvent = {
   flyer: SiteImage | null;
   /** What the flyer shows, for screen readers. */
   flyerAlt: string;
+  /** Off-site RSVP page (Evite, a form). Adds a bronze RSVP button. */
+  rsvpUrl?: string;
+  /** Wording for that button. Defaults to "Let us know you’re coming". */
+  rsvpLabel?: string;
+  /**
+   * Also announce the event in a countdown ribbon across the top of the
+   * homepage. Keep it for the big occasions (Christmas, VBS, camp).
+   */
+  homeRibbon?: boolean;
 };
 
 // Featured event: the notice in the homepage hero and the flyer at the top of
 // the Events page (/events#featured). To change it:
 //   1. powershell -ExecutionPolicy Bypass -File scripts/featured-flyer.ps1 "path\to\flyer.jpg"
 //   2. Update the values below.
+// Optional: `rsvpUrl` adds an RSVP button (Events page and homepage ribbon);
+// `homeRibbon` announces a big occasion in a countdown ribbon on the homepage.
 // No event to feature? Set `featuredEvent = null`. Either way it disappears by
 // itself the day after `endsOn`.
 // No flyer yet? Leave `flyer: null` (the Events page shows a lettered poster
 // instead). When the flyer arrives, run the script above, then set
 // `flyer: siteImages.featuredEventFlyer` and describe it in `flyerAlt`.
 export const featuredEvent: FeaturedEvent | null = {
-  title: "Second Sunday of Advent",
-  startsOn: "2026-12-06",
-  endsOn: "2026-12-06",
-  time: churchInfo.worship.time,
+  title: "Christmas Festival 2026",
+  startsOn: "2026-12-12",
+  endsOn: "2026-12-12",
+  time: "6:00 PM",
   location: churchInfo.address.short,
   directionsUrl: churchInfo.address.directionsUrl,
   summary:
-    "Join us for Sunday worship this Advent as we hear God’s word of comfort and prepare our hearts for the coming of Christ, the light of the world.",
-  flyer: siteImages.featuredEventFlyer,
-  flyerAlt:
-    "\"Peace to His People\" flyer, Mark 1:1-8, Sunday Communion Service: Jesus as a shepherd leads His sheep down a desert path toward a green, sunlit valley, with a Tamil verse on a parchment banner. From Judgment to Restoration, Led by the Shepherd of Peace. Sunday, December 6, 2026, 10:30 AM CST, Christ Tamil Church Chicago, Downers Grove, IL 60516."
+    "A joyful evening of children’s performances, Tamil and English carols, a message of hope and candlelight singing, with gifts for the kids and a Santa photo booth. Please stay for dinner after the program.",
+  flyer: null,
+  flyerAlt: "",
+  rsvpUrl: "https://www.evite.com/event/0220IIAE4SKDAAKHUEPR4IOMWD2ZVQ",
+  homeRibbon: true
 };
 
 export type ChurchEvent = {

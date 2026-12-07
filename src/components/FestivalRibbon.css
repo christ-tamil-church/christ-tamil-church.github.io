@@ -1,0 +1,207 @@
+/* Festival countdown ribbon (FestivalRibbon.tsx): homepage only, pinned above
+   the floating header. A deep night-green bar with a candle glow behind a gold
+   star; the header and hero make room for it through --ctc-ribbon-h. */
+.app-shell:has(.ctc-festival-ribbon) {
+  --ctc-ribbon-h: 48px;
+}
+
+.app-shell:has(.ctc-home):has(.ctc-festival-ribbon) > .site-header {
+  top: var(--ctc-ribbon-h);
+}
+
+.ctc-festival-ribbon {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 101;
+  display: flex;
+  height: var(--ctc-ribbon-h);
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  overflow: hidden;
+  padding: 0 clamp(16px, 4vw, 48px);
+  background:
+    radial-gradient(150px 70px at 50% 50%, rgba(233, 178, 88, 0.16), transparent 72%),
+    radial-gradient(45% 160% at 100% 0%, rgba(141, 198, 63, 0.12), transparent 62%),
+    linear-gradient(90deg, #0b1d14 0%, var(--primary) 52%, #0d2118 100%);
+  color: #fff;
+  font-family: var(--font-body);
+  box-shadow: 0 1px 0 rgba(185, 144, 69, 0.35);
+}
+
+/* A scatter of faint stars across the night bar. */
+.ctc-festival-ribbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1.2px 1.2px at 8% 30%, rgba(255, 244, 214, 0.7), transparent),
+    radial-gradient(1px 1px at 17% 72%, rgba(255, 244, 214, 0.5), transparent),
+    radial-gradient(1.4px 1.4px at 31% 22%, rgba(255, 244, 214, 0.55), transparent),
+    radial-gradient(1px 1px at 69% 76%, rgba(255, 244, 214, 0.5), transparent),
+    radial-gradient(1.3px 1.3px at 83% 28%, rgba(255, 244, 214, 0.65), transparent),
+    radial-gradient(1px 1px at 93% 64%, rgba(255, 244, 214, 0.5), transparent);
+  pointer-events: none;
+}
+
+.ctc-festival-ribbon > * {
+  position: relative;
+}
+
+.ctc-festival-ribbon-star {
+  flex: none;
+  color: var(--gold-hover);
+  filter: drop-shadow(0 0 6px rgba(233, 178, 88, 0.55));
+  animation: ctc-festival-twinkle 3.6s ease-in-out infinite;
+}
+
+@keyframes ctc-festival-twinkle {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14) rotate(10deg);
+  }
+}
+
+.ctc-festival-ribbon-text {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: baseline;
+  gap: 4px 14px;
+  align-content: center;
+  flex-wrap: wrap;
+  color: #fff;
+  text-decoration: none;
+}
+
+.ctc-festival-ribbon-text strong {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--motion-fast) var(--ease-out);
+}
+
+.ctc-festival-ribbon-text:hover strong {
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+
+.ctc-festival-ribbon-when {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.88rem;
+  font-variant-numeric: lining-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ctc-festival-ribbon-when i {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: normal;
+}
+
+.ctc-festival-ribbon-when em {
+  color: var(--gold-hover);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ctc-festival-ribbon-rsvp {
+  display: inline-flex;
+  flex: none;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 244, 214, 0.9);
+  border-radius: var(--radius-pill);
+  padding: 0 14px 0 16px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition:
+    background-color var(--motion-fast) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
+}
+
+.ctc-festival-ribbon-rsvp:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.ctc-festival-ribbon a:focus-visible {
+  border-radius: var(--radius-pill);
+  outline: 2px solid var(--light);
+  outline-offset: 3px;
+}
+
+/* Phones: title over the date line, RSVP on the right. */
+@media (max-width: 620px) {
+  .app-shell:has(.ctc-festival-ribbon) {
+    --ctc-ribbon-h: 56px;
+  }
+
+  .ctc-festival-ribbon {
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .ctc-festival-ribbon-text {
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 1px;
+  }
+
+  .ctc-festival-ribbon-text strong {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .ctc-festival-ribbon-when {
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+
+  .ctc-festival-ribbon-rsvp {
+    min-height: 36px;
+    padding: 0 12px 0 14px;
+  }
+}
+
+/* Narrow phones (360px): drop the star so the countdown clears the RSVP. */
+@media (max-width: 374px) {
+  .ctc-festival-ribbon-star {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctc-festival-ribbon-star {
+    animation: none;
+  }
+
+  .ctc-festival-ribbon-rsvp,
+  .ctc-festival-ribbon-rsvp:hover {
+    transition: none;
+    transform: none;
+  }
+}

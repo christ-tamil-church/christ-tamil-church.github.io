@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useCallback, useEffect, useRef, useSyncExternalStore } from "react";
+import { type CSSProperties, Fragment, type ReactNode, useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "../SiteLink";
 import { ministryPathways } from "../../data/ministryPathways";
@@ -85,14 +85,16 @@ export default function FollowTheLight({ opening, onActiveChange }: FollowTheLig
             <span className={styles.markerRule} aria-hidden="true" />
           </div>
           <h2 className={styles.headline}>
+            {/* A plain space between the word spans. The non-breaking space this
+                used to put inside each inline-block word rendered with no width,
+                which ran the words together ("Worshipisourpurpose."). */}
             {scene.words.map((word, wordIndex) => (
-              <span
-                key={`${scene.id}-${word}-${wordIndex}`}
-                className={wordIndex === scene.accentWord ? `${styles.w} ${styles.accent}` : styles.w}
-              >
-                {word}
-                {wordIndex < scene.words.length - 1 ? " " : ""}
-              </span>
+              <Fragment key={`${scene.id}-${word}-${wordIndex}`}>
+                {wordIndex > 0 ? " " : null}
+                <span className={wordIndex === scene.accentWord ? `${styles.w} ${styles.accent}` : styles.w}>
+                  {word}
+                </span>
+              </Fragment>
             ))}
           </h2>
           <p className={styles.sub}>{scene.introduction}</p>

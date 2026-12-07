@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 import { Link } from "../components/SiteLink";
 import ExternalLink from "../components/ExternalLink";
 import FeaturedEventTitle, { featuredEventLeadLabel } from "../components/FeaturedEventTitle";
+import FestivalRibbon from "../components/FestivalRibbon";
 import FollowTheLight from "../components/FollowTheLight/FollowTheLight";
 import { siteImages } from "../data/images";
 import { churchInfo, heroHeadline, verseOfTheWeek } from "../data/site";
@@ -180,19 +181,23 @@ export default function Home() {
   const homeRef = useRef<HTMLDivElement | null>(null);
   const featured = useFeaturedEvent();
 
-  // The homepage header floats over Follow the Light; publish its real
-  // height so every chapter is centred in the space below it.
+  // The homepage header floats over Follow the Light; publish where it ends
+  // (its height, plus a festival ribbon above it when one is showing) so
+  // every chapter is centred in the space below it.
   useEffect(() => {
     const home = homeRef.current;
     const header = document.querySelector<HTMLElement>(".site-header");
     if (!home || !header) return;
 
-    const apply = () => home.style.setProperty("--ftl-top-inset", `${header.offsetHeight}px`);
+    // Layout offsets, not getBoundingClientRect: the header's entrance
+    // animation shifts it with a transform while this first runs.
+    const apply = () =>
+      home.style.setProperty("--ftl-top-inset", `${header.offsetTop + header.offsetHeight}px`);
     apply();
     const observer = new ResizeObserver(apply);
     observer.observe(header);
     return () => observer.disconnect();
-  }, []);
+  }, [featured?.homeRibbon]);
 
   // Comet + light-rail fill track overall page scroll. Writes go to the rail
   // elements themselves (never an ancestor), so a scroll frame restyles
@@ -300,6 +305,7 @@ export default function Home() {
 
   return (
     <>
+      {featured?.homeRibbon ? <FestivalRibbon event={featured} /> : null}
       <StickySundayBar fabRef={fabRef} shownRef={fabShownRef} />
       <div className="ctc-light-shell">
       <div className="ctc-spine" ref={spineRef} aria-hidden="true" />

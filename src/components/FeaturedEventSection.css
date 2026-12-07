@@ -185,6 +185,42 @@
   line-height: 1.65;
 }
 
+/* RSVP: the bronze primary pill (design template 6.2), the one strong action
+   in this band. Directions follow it as a quiet arrow link. */
+.ctc-featured-rsvp {
+  display: flex;
+  width: fit-content;
+  min-height: 52px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  border: 1px solid var(--clay-dark);
+  border-radius: var(--radius-pill);
+  padding: 0 26px;
+  background: var(--clay-dark);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 16px 38px rgba(150, 112, 47, 0.38);
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    background-color var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.ctc-featured-rsvp:hover {
+  border-color: #7d5c26;
+  background: #7d5c26;
+  box-shadow: 0 20px 42px rgba(125, 92, 38, 0.4);
+  transform: translateY(-2px);
+}
+
+.ctc-featured-rsvp svg {
+  flex: none;
+}
+
 .ctc-featured-directions {
   display: inline-flex;
   min-height: 44px;
@@ -317,6 +353,8 @@
 @media (prefers-reduced-motion: reduce) {
   .ctc-featured-flyer-frame,
   .ctc-featured-flyer-frame:hover,
+  .ctc-featured-rsvp,
+  .ctc-featured-rsvp:hover,
   .ctc-featured-directions svg,
   .ctc-featured-directions:hover svg {
     transition: none;

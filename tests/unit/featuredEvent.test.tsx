@@ -7,6 +7,7 @@ import { siteImages } from "../../src/data/images";
 import { churchInfo, featuredEvent, type FeaturedEvent } from "../../src/data/site";
 import { useFeaturedEvent } from "../../src/hooks/useFeaturedEvent";
 import {
+  countdownLabel,
   formatEventDateLong,
   formatEventDateMedium,
   formatEventDateShort,
@@ -63,6 +64,14 @@ describe("featured event dates", () => {
     expect(formatEventDateShort({ ...sample, startsOn: "2026-10-31", endsOn: "2026-11-02" })).toBe("Oct 31 – Nov 2");
   });
 
+  it("counts down to the event", () => {
+    expect(countdownLabel(sample, "2026-11-09")).toBe("5 days to go");
+    expect(countdownLabel(sample, "2026-11-13")).toBe("Tomorrow");
+    expect(countdownLabel(sample, "2026-11-14")).toBe("Today");
+    expect(countdownLabel({ ...sample, endsOn: "2026-11-15" }, "2026-11-15")).toBe("Happening now");
+    expect(countdownLabel(sample, "2026-11-15")).toBeNull();
+  });
+
   it("drops an event after mount once the visitor's date has passed it", () => {
     setToday("2026-11-15");
     const { result } = renderHook(() => useFeaturedEvent(sample));
@@ -109,6 +118,20 @@ describe("FeaturedEventSection", () => {
     expect(poster).toHaveTextContent("14");
     expect(screen.getByRole("heading", { level: 2, name: sample.title })).toBeInTheDocument();
   });
+
+  it("offers an RSVP button only when the event has an RSVP page", () => {
+    const rsvpUrl = "https://www.evite.com/event/example";
+    renderSection({ ...sample, rsvpUrl });
+    const rsvp = screen.getByRole("link", { name: /Let us know you’re coming/ });
+    expect(rsvp).toHaveAttribute("href", rsvpUrl);
+    expect(rsvp).toHaveAttribute("target", "_blank");
+    expect(rsvp).toHaveTextContent("(opens in a new tab)");
+  });
+
+  it("leaves the RSVP button out without an RSVP page", () => {
+    renderSection(sample);
+    expect(screen.queryByRole("link", { name: /coming/ })).not.toBeInTheDocument();
+  });
 });
 
 // These follow whatever event is in src/data/site.ts this week, so they run
@@ -121,7 +144,8 @@ describe.runIf(featuredEvent)("featured event on the site", () => {
     const { container } = renderApp("/");
     // Wider screens show the notice card; phones show their own event card
     // under the Sunday card instead (CSS picks one). Both go to the same place.
-    const links = screen.getAllByRole("link", { name: new RegExp(event.title) });
+    const hero = container.querySelector(".ctc-hero") as HTMLElement;
+    const links = within(hero).getAllByRole("link", { name: new RegExp(event.title) });
     expect(links).toHaveLength(2);
     for (const link of links) expect(link).toHaveAttribute("href", "/events/#featured");
     // Label: "Sunday, Oct 11 · 10:30 AM", no "Featured Event".
@@ -139,6 +163,27 @@ describe.runIf(featuredEvent)("featured event on the site", () => {
     expect(cardRow).not.toHaveTextContent(/featured/i);
   });
 
+  it.runIf(event.homeRibbon)("announces the event in a countdown ribbon on the homepage", () => {
+    setToday(event.startsOn);
+    const { container } = renderApp("/");
+    const ribbon = screen.getByRole("complementary", { name: `${event.title} announcement` });
+    expect(within(ribbon).getByRole("link", { name: new RegExp(event.title) })).toHaveAttribute(
+      "href",
+      "/events/#featured"
+    );
+    expect(ribbon).toHaveTextContent("Today");
+    if (event.rsvpUrl) {
+      expect(within(ribbon).getByRole("link", { name: /RSVP/ })).toHaveAttribute("href", event.rsvpUrl);
+    }
+    expect(container.querySelector(".ctc-festival-ribbon")).not.toBeNull();
+  });
+
+  it.runIf(event.homeRibbon)("keeps the ribbon off the other pages", () => {
+    setToday(event.startsOn);
+    const { container } = renderApp("/events");
+    expect(container.querySelector(".ctc-festival-ribbon")).toBeNull();
+  });
+
   it("features the event at the top of the Events page", () => {
     setToday(event.startsOn);
     renderApp("/events");
@@ -152,6 +197,7 @@ describe.runIf(featuredEvent)("featured event on the site", () => {
     const home = renderApp("/");
     expect(home.container.querySelector(".ctc-hero-notice")).toBeNull();
     expect(home.container.querySelector(".ctc-hero-card-event")).toBeNull();
+    expect(home.container.querySelector(".ctc-festival-ribbon")).toBeNull();
     home.unmount();
     renderApp("/events");
     expect(document.getElementById("featured")).toBeNull();
