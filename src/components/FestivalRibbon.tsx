@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { FeaturedEvent } from "../data/site";
 import { countdownLabel, formatEventDateShort, todayInChicago } from "../utils/featuredEvent";
+import ChristmasStar from "./ChristmasStar";
 import ExternalLink from "./ExternalLink";
 import { Link } from "./SiteLink";
 import "./FestivalRibbon.css";
 
-// Countdown ribbon pinned across the top of the homepage for a big occasion
-// (`homeRibbon: true` on the featured event in src/data/site.ts). The header
-// sits just below it; Home.css makes room via --ctc-ribbon-h.
+// Countdown ribbon across the top of every page for a big occasion
+// (`ribbon: true` on the featured event in src/data/site.ts). Rendered by
+// Layout just above the header; the header and the homepage hero make room
+// for it through --ctc-ribbon-h.
 export default function FestivalRibbon({ event }: { event: FeaturedEvent }) {
   // Prerendered against the build date (matching the static HTML), then
   // corrected to the visitor's real date once mounted.
@@ -19,9 +21,17 @@ export default function FestivalRibbon({ event }: { event: FeaturedEvent }) {
 
   return (
     <aside className="ctc-festival-ribbon" aria-label={`${event.title} announcement`}>
-      <Sparkles className="ctc-festival-ribbon-star" size={18} aria-hidden="true" />
+      <ChristmasStar className="ctc-festival-ribbon-star" />
       <Link className="ctc-festival-ribbon-text" to="/events#featured">
-        <strong>{event.title}</strong>
+        <strong>
+          {event.titleTa ? (
+            <span className="ctc-festival-ribbon-ta" lang="ta">
+              {event.titleTa}
+              <i aria-hidden="true"> · </i>
+            </span>
+          ) : null}
+          {event.title}
+        </strong>
         <span className="ctc-festival-ribbon-when">
           <time dateTime={event.startsOn}>{formatEventDateShort(event)}</time>
           <i aria-hidden="true">·</i>

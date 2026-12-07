@@ -47,7 +47,7 @@
 .visit-reveal.is-visible .visit-mission-list article:nth-child(4) { transition-delay: 480ms, 480ms, 0ms; }
 
 .visit-faith-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(60px, 10vw, 140px); align-items: start; }
-.visit-faith-heading { position: sticky; top: 120px; }
+.visit-faith-heading { position: sticky; top: calc(120px + var(--ctc-ribbon-h, 0px)); }
 .visit-belief { border-top: 1px solid var(--line); }
 .visit-belief:last-child { border-bottom: 1px solid var(--line); }
 .visit-belief summary { display: grid; grid-template-columns: 34px 1fr 24px; align-items: center; gap: 15px; padding: 22px 0; cursor: pointer; list-style: none; font: 500 1.08rem Fraunces, Georgia, serif; }

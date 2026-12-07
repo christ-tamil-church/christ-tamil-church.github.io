@@ -115,8 +115,8 @@
 
 /* One year: a large numeral that stays in view beside its Sundays. */
 .as-years { display: grid; gap: clamp(48px, 6vw, 80px); margin-top: clamp(40px, 5vw, 64px); }
-.as-year { display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); scroll-margin-top: 104px; }
-.as-year-head { position: sticky; top: 112px; align-self: start; }
+.as-year { display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); scroll-margin-top: calc(104px + var(--ctc-ribbon-h, 0px)); }
+.as-year-head { position: sticky; top: calc(112px + var(--ctc-ribbon-h, 0px)); align-self: start; }
 .as-year-head h3 { margin: 0; color: var(--primary); font-family: var(--font-display); font-size: clamp(3.4rem, 6vw, 5.4rem); font-weight: 300; font-variant-numeric: lining-nums; letter-spacing: -.03em; line-height: 1; }
 .as-year-head p { margin: 12px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
 .as-year-lost { display: block; }

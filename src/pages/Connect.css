@@ -159,7 +159,7 @@
 
 .connect-traditions .connect-heading {
   position: sticky;
-  top: 118px;
+  top: calc(118px + var(--ctc-ribbon-h, 0px));
 }
 
 .connect-heading > p:last-child {

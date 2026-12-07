@@ -1,26 +1,28 @@
-/* Festival countdown ribbon (FestivalRibbon.tsx): homepage only, pinned above
-   the floating header. A deep night-green bar with a candle glow behind a gold
-   star; the header and hero make room for it through --ctc-ribbon-h. */
+/* Festival countdown ribbon (FestivalRibbon.tsx), above the header on every
+   page. A deep night-green bar with a candle glow behind a gold star; the
+   header, the homepage hero and in-page anchors make room for it through
+   --ctc-ribbon-h. */
 .app-shell:has(.ctc-festival-ribbon) {
   --ctc-ribbon-h: 48px;
 }
 
+/* The header sits just below the ribbon. Inner pages: both stick. The
+   homepage's own `.app-shell:has(.ctc-home) > .site-header { top: 0 }` is
+   as specific as the first selector and loads later, hence the second. */
+.app-shell:has(.ctc-festival-ribbon) > .site-header,
 .app-shell:has(.ctc-home):has(.ctc-festival-ribbon) > .site-header {
   top: var(--ctc-ribbon-h);
 }
 
 .ctc-festival-ribbon {
-  position: fixed;
+  position: sticky;
   top: 0;
-  right: 0;
-  left: 0;
   z-index: 101;
   display: flex;
   height: var(--ctc-ribbon-h);
   align-items: center;
   justify-content: center;
   gap: 14px;
-  overflow: hidden;
   padding: 0 clamp(16px, 4vw, 48px);
   background:
     radial-gradient(150px 70px at 50% 50%, rgba(233, 178, 88, 0.16), transparent 72%),
@@ -29,6 +31,14 @@
   color: #fff;
   font-family: var(--font-body);
   box-shadow: 0 1px 0 rgba(185, 144, 69, 0.35);
+}
+
+/* Homepage: the header floats over Follow the Light (position: fixed), so
+   the ribbon is fixed above it too. */
+.app-shell:has(.ctc-home) > .ctc-festival-ribbon {
+  position: fixed;
+  right: 0;
+  left: 0;
 }
 
 /* A scatter of faint stars across the night bar. */
@@ -52,8 +62,9 @@
 
 .ctc-festival-ribbon-star {
   flex: none;
-  color: var(--gold-hover);
-  filter: drop-shadow(0 0 6px rgba(233, 178, 88, 0.55));
+  width: 15px;
+  height: 25px;
+  filter: drop-shadow(0 0 6px rgba(233, 178, 88, 0.6));
   animation: ctc-festival-twinkle 3.6s ease-in-out infinite;
 }
 
@@ -91,6 +102,19 @@
   text-decoration-color: transparent;
   text-underline-offset: 4px;
   transition: text-decoration-color var(--motion-fast) var(--ease-out);
+}
+
+.ctc-festival-ribbon-ta {
+  color: #e3bd6c;
+  font-family: "Noto Serif Tamil", Georgia, serif;
+  font-size: 0.92rem;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.ctc-festival-ribbon-ta i {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: normal;
 }
 
 .ctc-festival-ribbon-text:hover strong {
@@ -174,6 +198,11 @@
   .ctc-festival-ribbon-text strong {
     font-size: 1rem;
     line-height: 1.2;
+  }
+
+  /* Phones keep the English title only; the Tamil leads on the Events poster. */
+  .ctc-festival-ribbon-ta {
+    display: none;
   }
 
   .ctc-festival-ribbon-when {

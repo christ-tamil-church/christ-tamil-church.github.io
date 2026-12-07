@@ -109,14 +109,42 @@ describe("FeaturedEventSection", () => {
     expect(within(section).getByRole("link", { name: /Get directions/ })).toHaveAttribute("href", sample.directionsUrl);
   });
 
-  it("letters a placeholder poster when no flyer was supplied", () => {
+  it("letters a poster that carries the heading when no flyer was supplied", () => {
     const { container } = renderSection({ ...sample, flyer: null });
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
-    const poster = container.querySelector(".ctc-featured-poster");
-    expect(poster).toHaveAttribute("aria-hidden", "true");
-    expect(poster).toHaveTextContent("Nov");
-    expect(poster).toHaveTextContent("14");
-    expect(screen.getByRole("heading", { level: 2, name: sample.title })).toBeInTheDocument();
+    const poster = container.querySelector(".ctc-featured-poster") as HTMLElement;
+    const date = poster.querySelector(".ctc-featured-poster-date");
+    expect(date).toHaveAttribute("aria-hidden", "true");
+    expect(date).toHaveTextContent("Nov");
+    expect(date).toHaveTextContent("14");
+    // The title is set once, on the poster.
+    const headings = screen.getAllByRole("heading", { level: 2 });
+    expect(headings).toHaveLength(1);
+    expect(poster).toContainElement(headings[0]);
+    expect(headings[0]).toHaveAccessibleName(sample.title);
+    // Without a program, the summary carries the details.
+    expect(screen.getByText(sample.summary)).toBeInTheDocument();
+  });
+
+  it("leads with the Tamil title and lists the program on a star poster", () => {
+    const { container } = renderSection({
+      ...sample,
+      flyer: null,
+      titleTa: "அறுவடைத் திருநாள்",
+      posterMotif: "star",
+      program: ["Songs", "Food", "Games", "Prayer"],
+      programNote: "Bring a friend."
+    });
+    const heading = screen.getByRole("heading", { level: 2 });
+    expect(heading.firstElementChild).toHaveAttribute("lang", "ta");
+    expect(heading).toHaveAccessibleName(`அறுவடைத் திருநாள் ${sample.title}`);
+    expect(container.querySelector(".ctc-featured-poster-star")).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector(".ctc-featured-poster-date")).toBeNull();
+    const program = screen.getByRole("list", { name: /program/ });
+    expect(within(program).getAllByRole("listitem")).toHaveLength(4);
+    expect(screen.getByText("Bring a friend.")).toBeInTheDocument();
+    // The program replaces the summary paragraph.
+    expect(screen.queryByText(sample.summary)).not.toBeInTheDocument();
   });
 
   it("offers an RSVP button only when the event has an RSVP page", () => {
@@ -139,7 +167,14 @@ describe("FeaturedEventSection", () => {
 describe.runIf(featuredEvent)("featured event on the site", () => {
   const event = featuredEvent!;
 
-  it("links from the homepage hero to the Events page section", () => {
+  it.runIf(event.ribbon)("lets the ribbon announce it alone on the homepage", () => {
+    setToday(event.startsOn);
+    const { container } = renderApp("/");
+    expect(container.querySelector(".ctc-hero-notice")).toBeNull();
+    expect(container.querySelector(".ctc-hero-card-event")).toBeNull();
+  });
+
+  it.runIf(!event.ribbon)("links from the homepage hero to the Events page section", () => {
     setToday(event.startsOn);
     const { container } = renderApp("/");
     // Wider screens show the notice card; phones show their own event card
@@ -163,7 +198,7 @@ describe.runIf(featuredEvent)("featured event on the site", () => {
     expect(cardRow).not.toHaveTextContent(/featured/i);
   });
 
-  it.runIf(event.homeRibbon)("announces the event in a countdown ribbon on the homepage", () => {
+  it.runIf(event.ribbon)("announces the event in a countdown ribbon on the homepage", () => {
     setToday(event.startsOn);
     const { container } = renderApp("/");
     const ribbon = screen.getByRole("complementary", { name: `${event.title} announcement` });
@@ -178,16 +213,22 @@ describe.runIf(featuredEvent)("featured event on the site", () => {
     expect(container.querySelector(".ctc-festival-ribbon")).not.toBeNull();
   });
 
-  it.runIf(event.homeRibbon)("keeps the ribbon off the other pages", () => {
+  it.runIf(event.ribbon)("shows the ribbon on inner pages too, above the header", () => {
     setToday(event.startsOn);
-    const { container } = renderApp("/events");
-    expect(container.querySelector(".ctc-festival-ribbon")).toBeNull();
+    const { container } = renderApp("/visit");
+    const ribbon = container.querySelector(".ctc-festival-ribbon");
+    expect(ribbon).not.toBeNull();
+    expect(ribbon?.nextElementSibling).toHaveClass("site-header");
   });
 
   it("features the event at the top of the Events page", () => {
     setToday(event.startsOn);
     renderApp("/events");
-    expect(screen.getByRole("region", { name: featuredEventTitleText(event) })).toHaveAttribute("id", "featured");
+    expect(
+      screen.getByRole("region", { name: new RegExp(featuredEventTitleText(event)) })
+    ).toHaveAttribute("id", "featured");
+    // The hero's "See what's coming up" leads to it while it is featured.
+    expect(screen.getByRole("link", { name: /See what’s coming up/ })).toHaveAttribute("href", "#featured");
   });
 
   it("disappears from both pages the day after it ends", () => {

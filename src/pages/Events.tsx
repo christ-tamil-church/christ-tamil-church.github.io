@@ -48,7 +48,7 @@ export default function Events() {
         kicker={{ ta: "ஒன்றுகூடுவோம்", en: "Events" }}
         title={["There is a place", <>for you <em>here.</em></>]}
         lede="Worship, learn, pray, and share life with our Tamil Christian church family. Explore the rhythms and gatherings that bring us together."
-        action={{ label: "See what’s coming up", to: "#upcoming-events" }}
+        action={{ label: "See what’s coming up", to: featured ? "#featured" : "#upcoming-events" }}
         card={{
           ariaLabel: "Sunday worship invitation",
           icon: CalendarDays,

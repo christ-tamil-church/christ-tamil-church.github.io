@@ -9,7 +9,6 @@ import { createPortal } from "react-dom";
 import { Link } from "../components/SiteLink";
 import ExternalLink from "../components/ExternalLink";
 import FeaturedEventTitle, { featuredEventLeadLabel } from "../components/FeaturedEventTitle";
-import FestivalRibbon from "../components/FestivalRibbon";
 import FollowTheLight from "../components/FollowTheLight/FollowTheLight";
 import { siteImages } from "../data/images";
 import { churchInfo, heroHeadline, verseOfTheWeek } from "../data/site";
@@ -180,6 +179,9 @@ export default function Home() {
   }, []);
   const homeRef = useRef<HTMLDivElement | null>(null);
   const featured = useFeaturedEvent();
+  // A big occasion with the sitewide ribbon is announced there alone; the
+  // hero cards step aside so the Sunday card leads again on phones.
+  const heroEvent = featured && !featured.ribbon ? featured : null;
 
   // The homepage header floats over Follow the Light; publish where it ends
   // (its height, plus a festival ribbon above it when one is showing) so
@@ -197,7 +199,7 @@ export default function Home() {
     const observer = new ResizeObserver(apply);
     observer.observe(header);
     return () => observer.disconnect();
-  }, [featured?.homeRibbon]);
+  }, [featured?.ribbon]);
 
   // Comet + light-rail fill track overall page scroll. Writes go to the rail
   // elements themselves (never an ancestor), so a scroll frame restyles
@@ -289,12 +291,12 @@ export default function Home() {
           <div className="ctc-hero-actions">
             <ImNewLink />
           </div>
-          {featured ? <FeaturedEventNotice event={featured} /> : null}
+          {heroEvent ? <FeaturedEventNotice event={heroEvent} /> : null}
         </div>
 
         <div className="ctc-hero-visual">
           <SundayCard />
-          {featured ? <FeaturedEventCardRow event={featured} /> : null}
+          {heroEvent ? <FeaturedEventCardRow event={heroEvent} /> : null}
           <div className="ctc-hero-actions ctc-hero-actions--corner">
             <ImNewLink />
           </div>
@@ -305,7 +307,6 @@ export default function Home() {
 
   return (
     <>
-      {featured?.homeRibbon ? <FestivalRibbon event={featured} /> : null}
       <StickySundayBar fabRef={fabRef} shownRef={fabShownRef} />
       <div className="ctc-light-shell">
       <div className="ctc-spine" ref={spineRef} aria-hidden="true" />

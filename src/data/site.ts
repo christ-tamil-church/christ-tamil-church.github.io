@@ -74,30 +74,42 @@ export type FeaturedEvent = {
   flyer: SiteImage | null;
   /** What the flyer shows, for screen readers. */
   flyerAlt: string;
+  /** The title in Tamil. When set it leads, with the English beside it. */
+  titleTa?: string;
+  /**
+   * What happens, as a few short items (four reads best). Shown on the
+   * lettered poster in place of the summary when there is no flyer.
+   */
+  program?: string[];
+  /** One line under the program, e.g. what is there for the kids. */
+  programNote?: string;
+  /** Lettered poster artwork in place of the big date: "star" = the Christmas star. */
+  posterMotif?: "star";
   /** Off-site RSVP page (Evite, a form). Adds a bronze RSVP button. */
   rsvpUrl?: string;
   /** Wording for that button. Defaults to "Let us know you’re coming". */
   rsvpLabel?: string;
   /**
-   * Also announce the event in a countdown ribbon across the top of the
-   * homepage. Keep it for the big occasions (Christmas, VBS, camp).
+   * Also announce the event in a countdown ribbon across the top of every
+   * page. Keep it for the big occasions (Christmas, VBS, camp).
    */
-  homeRibbon?: boolean;
+  ribbon?: boolean;
 };
 
 // Featured event: the notice in the homepage hero and the flyer at the top of
 // the Events page (/events#featured). To change it:
 //   1. powershell -ExecutionPolicy Bypass -File scripts/featured-flyer.ps1 "path\to\flyer.jpg"
 //   2. Update the values below.
-// Optional: `rsvpUrl` adds an RSVP button (Events page and homepage ribbon);
-// `homeRibbon` announces a big occasion in a countdown ribbon on the homepage.
+// Optional: `rsvpUrl` adds an RSVP button (Events page and the ribbon);
+// `ribbon` announces a big occasion in a countdown ribbon on every page.
 // No event to feature? Set `featuredEvent = null`. Either way it disappears by
 // itself the day after `endsOn`.
 // No flyer yet? Leave `flyer: null` (the Events page shows a lettered poster
 // instead). When the flyer arrives, run the script above, then set
 // `flyer: siteImages.featuredEventFlyer` and describe it in `flyerAlt`.
 export const featuredEvent: FeaturedEvent | null = {
-  title: "Christmas Festival 2026",
+  title: "Christmas Festival",
+  titleTa: "கிறிஸ்துமஸ் விழா",
   startsOn: "2026-12-12",
   endsOn: "2026-12-12",
   time: "6:00 PM",
@@ -105,10 +117,18 @@ export const featuredEvent: FeaturedEvent | null = {
   directionsUrl: churchInfo.address.directionsUrl,
   summary:
     "A joyful evening of children’s performances, Tamil and English carols, a message of hope and candlelight singing, with gifts for the kids and a Santa photo booth. Please stay for dinner after the program.",
+  program: [
+    "Carols in Tamil and English",
+    "Children’s performances",
+    "A message of hope",
+    "Candlelight singing"
+  ],
+  programNote: "Gifts for the kids, a Santa photo booth, and dinner together after the program.",
+  posterMotif: "star",
   flyer: null,
   flyerAlt: "",
   rsvpUrl: "https://www.evite.com/event/0220IIAE4SKDAAKHUEPR4IOMWD2ZVQ",
-  homeRibbon: true
+  ribbon: true
 };
 
 export type ChurchEvent = {

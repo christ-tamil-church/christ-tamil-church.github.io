@@ -428,7 +428,7 @@
 .cp-contents {
   padding-block: clamp(64px, 8vw, 112px);
   background: var(--sage);
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(80px + var(--ctc-ribbon-h, 0px));
 }
 
 .cp-contents-header {
@@ -671,7 +671,7 @@
   font-weight: 600;
   text-align: center;
   text-decoration: none;
-  scroll-margin-top: 140px;
+  scroll-margin-top: calc(140px + var(--ctc-ribbon-h, 0px));
 }
 
 .cp-ref a:hover {
@@ -723,7 +723,7 @@
 .cp-notes li {
   padding: 4px 8px;
   border-radius: var(--radius-sm);
-  scroll-margin-top: 140px;
+  scroll-margin-top: calc(140px + var(--ctc-ribbon-h, 0px));
   transition: background var(--motion-base) var(--ease-out);
 }
 
