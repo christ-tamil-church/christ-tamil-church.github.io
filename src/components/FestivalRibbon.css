@@ -218,8 +218,19 @@
 
 /* Narrow phones (360px): drop the star so the countdown clears the RSVP. */
 @media (max-width: 374px) {
+  .ctc-festival-ribbon {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+
   .ctc-festival-ribbon-star {
     display: none;
+  }
+
+  .ctc-festival-ribbon-when {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0 4px;
   }
 }
 

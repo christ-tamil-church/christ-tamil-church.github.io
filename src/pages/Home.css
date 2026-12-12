@@ -989,6 +989,20 @@
   display: block;
 }
 
+.ctc-home .ctc-hero-title.ctc-hero-title--long {
+  font-size: min(1.9rem, 3.2vw);
+}
+
+.ctc-home .ctc-hero-title.ctc-hero-title--long > span {
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .ctc-home .ctc-hero-title.ctc-hero-title--long {
+    font-size: min(1.4rem, 3.5vw);
+  }
+}
+
 /* The opening line ("அபிஷேகத்தோடே, அதிகாரத்தோடே") leads in true Tamil
    italic green, echoing the Fraunces italic accent word; the line after it
    stays light (300) ink. Same size: the line is long enough to need it. */

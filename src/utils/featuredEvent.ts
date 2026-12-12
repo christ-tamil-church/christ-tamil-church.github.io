@@ -42,8 +42,15 @@ export function formatEventDateMedium(event: FeaturedEvent) {
 }
 
 /** "Sun, Oct 11", or "Oct 10 – 11" / "Oct 31 – Nov 2" for several days. */
-export function formatEventDateShort({ startsOn, endsOn }: FeaturedEvent) {
-  if (startsOn === endsOn) return format(startsOn, { weekday: "short", month: "short", day: "numeric" });
+export function formatEventDateShort({ startsOn, endsOn }: FeaturedEvent, includeYear = false) {
+  if (startsOn === endsOn) {
+    return format(startsOn, {
+      weekday: includeYear ? undefined : "short",
+      month: "short",
+      day: "numeric",
+      year: includeYear ? "numeric" : undefined
+    });
+  }
   const sameMonth = startsOn.slice(0, 7) === endsOn.slice(0, 7);
   const end = sameMonth ? format(endsOn, { day: "numeric" }) : format(endsOn, { month: "short", day: "numeric" });
   return `${format(startsOn, { month: "short", day: "numeric" })} – ${end}`;

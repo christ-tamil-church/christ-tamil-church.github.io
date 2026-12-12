@@ -33,7 +33,7 @@ export default function FestivalRibbon({ event }: { event: FeaturedEvent }) {
           {event.title}
         </strong>
         <span className="ctc-festival-ribbon-when">
-          <time dateTime={event.startsOn}>{formatEventDateShort(event)}</time>
+          <time dateTime={event.startsOn}>{formatEventDateShort(event, true)}</time>
           <i aria-hidden="true">·</i>
           {event.time}
           {countdown ? (

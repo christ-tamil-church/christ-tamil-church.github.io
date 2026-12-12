@@ -42,9 +42,9 @@ export const heroHeadline: {
   secondLine: string;
   greenLine: "first" | "second";
 } = {
-  firstLine: "காரிருள் நீங்கிடக் காசினி மீதிலே,",
+  firstLine: "கர்த்தன்  ஏசு பாலனுக்குத் துத்தியங்கள்  பாடிப்",
   firstLineRest: "",
-  secondLine: "கதிரொளியாய் ஜெனித்தார்.",
+  secondLine: "பக்தியுடன் இத்தினம் வா ஓடி",
   greenLine: "first"
 };
 
@@ -54,9 +54,9 @@ export const heroHeadline: {
 // tablets and phones automatically; shorter verses read best in the hero.
 export const verseOfTheWeek = {
   label: "Focus Verse for the Week",
-  // Tamil O.V. wording copied from tamilbiblesearch.com/tamil-bible-online/isaiah/40/
-  text: "என் ஜனத்தை ஆற்றுங்கள், தேற்றுங்கள்;",
-  reference: "Isaiah 40:1"
+  // Tamil O.V. wording copied from tamilbiblesearch.com/tamil/luke/2/10/
+  text: "தேவதூதன் அவர்களை நோக்கி: பயப்படாதிருங்கள்; இதோ, எல்லா ஜனத்துக்கும் மிகுந்த சந்தோஷத்தை உண்டாக்கும் நற்செய்தியை உங்களுக்கு அறிவிக்கிறேன்.",
+  reference: "Luke 2:10"
 } as const;
 
 export type FeaturedEvent = {
@@ -108,7 +108,7 @@ export type FeaturedEvent = {
 // instead). When the flyer arrives, run the script above, then set
 // `flyer: siteImages.featuredEventFlyer` and describe it in `flyerAlt`.
 export const featuredEvent: FeaturedEvent | null = {
-  title: "Christmas Festival",
+  title: "Annual Christmas Festival",
   titleTa: "கிறிஸ்துமஸ் விழா",
   startsOn: "2026-12-12",
   endsOn: "2026-12-12",

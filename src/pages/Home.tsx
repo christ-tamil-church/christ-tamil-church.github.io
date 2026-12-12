@@ -265,11 +265,11 @@ export default function Home() {
         <div className="ctc-hero-bg-wash" aria-hidden="true" />
         <div className="ctc-hero-copy">
           <h1
-            className={
-              heroHeadline.greenLine === "second"
-                ? "ctc-hero-title ctc-hero-title--green-second"
-                : "ctc-hero-title"
-            }
+            className={[
+              "ctc-hero-title",
+              heroHeadline.greenLine === "second" && "ctc-hero-title--green-second",
+              heroHeadline.firstLine.length > 40 && "ctc-hero-title--long"
+            ].filter(Boolean).join(" ")}
             id="home-title"
             lang="ta"
           >
@@ -279,7 +279,7 @@ export default function Home() {
                 <> <span className="ctc-hero-title-rest">{heroHeadline.firstLineRest}</span></>
               )}
             </span>
-            {heroHeadline.secondLine && <span>{heroHeadline.secondLine}</span>}
+            {heroHeadline.secondLine && <>{" "}<span>{heroHeadline.secondLine}</span></>}
           </h1>
           <p className="ctc-hero-lede">
             <span>Join us this Sunday at Christ Tamil Church.</span>{" "}
