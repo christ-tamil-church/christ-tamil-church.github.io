@@ -3,11 +3,9 @@ import { MouseEvent, ReactNode, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { siteImages } from "../data/images";
 import { churchInfo } from "../data/site";
-import { useFeaturedEvent } from "../hooks/useFeaturedEvent";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 import ContactLink from "./ContactLink";
 import ExternalLink from "./ExternalLink";
-import FestivalRibbon from "./FestivalRibbon";
 import { Link, NavLink } from "./SiteLink";
 import { canonicalUrl, getPageMeta, normalizePath } from "../seo";
 import { prefersReducedMotion } from "../utils/motion";
@@ -73,7 +71,6 @@ export default function Layout({ children }: LayoutProps) {
   // The prerendered HTML knows no #hash, so the first render must not either.
   const [activeHash, setActiveHash] = useState("");
   const currentPath = normalizePath(location.pathname);
-  const featured = useFeaturedEvent();
   const footerRef = useRevealOnScroll<HTMLElement>({ staggerChildren: true });
 
   useEffect(() => setActiveHash(location.hash), [location.hash]);
@@ -148,8 +145,6 @@ export default function Layout({ children }: LayoutProps) {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-
-      {featured?.ribbon ? <FestivalRibbon event={featured} /> : null}
 
       <header className="site-header">
         <Link className="brand brand-logo-link" to="/" onClick={handleLogoClick}>

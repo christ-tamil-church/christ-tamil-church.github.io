@@ -179,27 +179,20 @@ export default function Home() {
   }, []);
   const homeRef = useRef<HTMLDivElement | null>(null);
   const featured = useFeaturedEvent();
-  // A big occasion with the sitewide ribbon is announced there alone; the
-  // hero cards step aside so the Sunday card leads again on phones.
-  const heroEvent = featured && !featured.ribbon ? featured : null;
 
-  // The homepage header floats over Follow the Light; publish where it ends
-  // (its height, plus a festival ribbon above it when one is showing) so
-  // every chapter is centred in the space below it.
+  // The homepage header floats over Follow the Light; publish its real
+  // height so every chapter is centred in the space below it.
   useEffect(() => {
     const home = homeRef.current;
     const header = document.querySelector<HTMLElement>(".site-header");
     if (!home || !header) return;
 
-    // Layout offsets, not getBoundingClientRect: the header's entrance
-    // animation shifts it with a transform while this first runs.
-    const apply = () =>
-      home.style.setProperty("--ftl-top-inset", `${header.offsetTop + header.offsetHeight}px`);
+    const apply = () => home.style.setProperty("--ftl-top-inset", `${header.offsetHeight}px`);
     apply();
     const observer = new ResizeObserver(apply);
     observer.observe(header);
     return () => observer.disconnect();
-  }, [featured?.ribbon]);
+  }, []);
 
   // Comet + light-rail fill track overall page scroll. Writes go to the rail
   // elements themselves (never an ancestor), so a scroll frame restyles
@@ -265,11 +258,11 @@ export default function Home() {
         <div className="ctc-hero-bg-wash" aria-hidden="true" />
         <div className="ctc-hero-copy">
           <h1
-            className={[
-              "ctc-hero-title",
-              heroHeadline.greenLine === "second" && "ctc-hero-title--green-second",
-              heroHeadline.firstLine.length > 40 && "ctc-hero-title--long"
-            ].filter(Boolean).join(" ")}
+            className={
+              heroHeadline.greenLine === "second"
+                ? "ctc-hero-title ctc-hero-title--green-second"
+                : "ctc-hero-title"
+            }
             id="home-title"
             lang="ta"
           >
@@ -279,7 +272,7 @@ export default function Home() {
                 <> <span className="ctc-hero-title-rest">{heroHeadline.firstLineRest}</span></>
               )}
             </span>
-            {heroHeadline.secondLine && <>{" "}<span>{heroHeadline.secondLine}</span></>}
+            {heroHeadline.secondLine && <span>{heroHeadline.secondLine}</span>}
           </h1>
           <p className="ctc-hero-lede">
             <span>Join us this Sunday at Christ Tamil Church.</span>{" "}
@@ -291,12 +284,12 @@ export default function Home() {
           <div className="ctc-hero-actions">
             <ImNewLink />
           </div>
-          {heroEvent ? <FeaturedEventNotice event={heroEvent} /> : null}
+          {featured ? <FeaturedEventNotice event={featured} /> : null}
         </div>
 
         <div className="ctc-hero-visual">
           <SundayCard />
-          {heroEvent ? <FeaturedEventCardRow event={heroEvent} /> : null}
+          {featured ? <FeaturedEventCardRow event={featured} /> : null}
           <div className="ctc-hero-actions ctc-hero-actions--corner">
             <ImNewLink />
           </div>
