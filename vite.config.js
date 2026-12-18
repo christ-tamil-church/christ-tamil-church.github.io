@@ -32,10 +32,10 @@ const decodeXml = (text) =>
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
-/** YYYY-MM-DD of the service a video is from: the date in its title ("| October 25, 2026"), else its upload date. */
+/** YYYY-MM-DD of the service a video is from, from the date in its title ("| October 25, 2026"); undefined when it has none. */
 function serviceDate(video) {
   const match = video.title.match(new RegExp(`\\b(${MONTHS.join("|")})\\s+(\\d{1,2}),\\s+(\\d{4})\\b`, "i"));
-  if (!match) return (video.publishedAt ?? "").slice(0, 10);
+  if (!match) return undefined;
   const month = String(MONTHS.indexOf(match[1].toLowerCase()) + 1).padStart(2, "0");
   return `${match[3]}-${month}-${match[2].padStart(2, "0")}`;
 }
@@ -86,9 +86,15 @@ async function fetchLatestVideo() {
     if (curated && !videos.some((video) => video.youtubeId === curated[2])) {
       videos.unshift({ youtubeId: curated[2], title: JSON.parse(`"${curated[1]}"`) });
     }
-    // On a tie the earlier entry wins: the curated video, then the later upload
-    // (the feed lists newest uploads first).
-    const video = videos.reduce((best, next) => (serviceDate(next) > serviceDate(best) ? next : best));
+    // Only videos dated in their title (the Sunday services) are featured, so a
+    // batch of event uploads (a Christmas program, say) never takes over. With
+    // no dated video, the newest upload is featured. On a tie the earlier entry
+    // wins: the curated video, then the later upload (the feed lists newest
+    // uploads first).
+    const dated = videos.filter((video) => serviceDate(video));
+    const video = dated.length
+      ? dated.reduce((best, next) => (serviceDate(next) > serviceDate(best) ? next : best))
+      : videos[0];
     mkdirSync("node_modules/.cache", { recursive: true });
     writeFileSync(latestVideoCache, JSON.stringify(video));
     return video;

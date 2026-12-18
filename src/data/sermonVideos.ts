@@ -30,7 +30,9 @@ export const sermonPlaylists = [
 export type SermonPlaylistId = (typeof sermonPlaylists)[number]["id"];
 
 export const sermonVideos: SermonVideo[] = [
-  // Praise & Worship (35)
+  // Praise & Worship (37)
+  { title: "Christ Tamil Church Chicago – Praise & Worship | November 29, 2026", youtubeId: "ZtYYshvW1hs", playlistId: "praise-worship" },
+  { title: "Christ Tamil Church Chicago – Praise & Worship | Thanksgiving | November 26, 2026", youtubeId: "U3BxMPXr1aQ", playlistId: "praise-worship" },
   { title: "Christ Tamil Church Chicago – Praise & Worship | November 22, 2026", youtubeId: "gggIyNAjrQU", playlistId: "praise-worship" },
   { title: "Christ Tamil Church Chicago – Praise & Worship | November 15, 2026", youtubeId: "HN779f_NfAk", playlistId: "praise-worship" },
   { title: "Christ Tamil Church Chicago – Praise & Worship | November 8, 2026", youtubeId: "HAm5JI2RL_Q", playlistId: "praise-worship" },
@@ -127,7 +129,21 @@ export const sermonVideos: SermonVideo[] = [
   { title: "1st Anniversary Celebration of Christ Tamil Church Chicago May 7 2016", youtubeId: "wV3sDlnQoas", playlistId: "church-anniversary" },
   { title: "Christ Tamil Church 1st Year Journey PRAISE BE TO GOD MAY 2016", youtubeId: "P7wVQvHpum0", playlistId: "church-anniversary" },
   { title: "Pastor Jagan Ordination and Installation OCT6 2019", youtubeId: "yzZKj1jQYV8", playlistId: "church-anniversary" },
-  // Christmas Programs (22)
+  // Christmas Programs (36)
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Kutty Kutty Poovai | Dance by CTC Tiny Tots", youtubeId: "XOirjtwpvbw", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Do You Hear What I Hear? | Song by CTC Boys", youtubeId: "toSMmAOSJ9Y", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Nativity | Presentation by CTC Kids", youtubeId: "y6Vnd75wXeg", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | O Holy Night | Song by CTC Youth", youtubeId: "mw2qIecy4aQ", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Vaanathila Natchathiram | Dance by CTC Girls", youtubeId: "kicxVPgeH_w", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Eppiratha Endra Bethlahemae | CTC Choir", youtubeId: "8PE9tryusQg", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Christmas Songs of Joy | Song by CTC Choir", youtubeId: "BDA6EOt1McM", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Paraloga Devan | Dance by CTC Teen Girls", youtubeId: "aFSyKmS12lw", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | It Came Upon a Midnight Clear | CTC Kids", youtubeId: "JncftOh1Pxs", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | The First Noel | Song by CTC Kids", youtubeId: "qt6Q-h0hsNU", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Zinglala Zinglala Gloria | CTC Women", youtubeId: "yY1ZiyF-fvQ", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Peace | Sermon by Rev. Jagan Samuvelraj", youtubeId: "Sr7U1aqnJvo", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Silent Night | Congregational Singing", youtubeId: "3F9XaIhJZes", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | The Hand Pump & The Hard Truth | Skit", youtubeId: "kkkpSxsHNRQ", playlistId: "christmas-programs" },
   { title: "Christmas Carols: A 2025 CTC Family Celebration", youtubeId: "WKDgAoCmJoU", playlistId: "christmas-programs" },
   { title: "Humble scene of Christ Birth - Nativity by Kids of Christ Tamil Church Chicago CTC", youtubeId: "YbFSLL5i2K8", playlistId: "christmas-programs" },
   { title: "Young Teens of CTC playing Instrumental for O come O come Emmanuel", youtubeId: "GmhV0LHP_hQ", playlistId: "christmas-programs" },
