@@ -42,9 +42,9 @@ export const heroHeadline: {
   secondLine: string;
   greenLine: "first" | "second";
 } = {
-  firstLine: "கர்த்தன் ஏசு பாலனுக்குத் துத்தியங்கள் பாடிப்",
+  firstLine: "பக்தரே வாரும் ஆசை ஆவலோடும்",
   firstLineRest: "",
-  secondLine: "பக்தியுடன் இத்தினம் வா ஓடி",
+  secondLine: "நீர் பாரும், நீர் பாரும் இப்பாலனை;",
   greenLine: "first"
 };
 
@@ -54,9 +54,9 @@ export const heroHeadline: {
 // tablets and phones automatically; shorter verses read best in the hero.
 export const verseOfTheWeek = {
   label: "Focus Verse for the Week",
-  // Tamil O.V. wording copied from tamilbiblesearch.com/tamil-english-bible-online/luke/2/10/
-  text: "தேவதூதன் அவர்களை நோக்கி: பயப்படாதிருங்கள்; இதோ, எல்லா ஜனத்துக்கும் மிகுந்த சந்தோஷத்தை உண்டாக்கும் நற்செய்தியை உங்களுக்கு அறிவிக்கிறேன்.",
-  reference: "Luke 2:10"
+  // Tamil O.V. wording copied from wordproject.org/bibles/tm/42/2.htm
+  text: "இன்று கர்த்தராகிய கிறிஸ்து என்னும் இரட்சகர் உங்களுக்குத் தாவீதின் ஊரிலே பிறந்திருக்கிறார்.",
+  reference: "Luke 2:11"
 } as const;
 
 export type FeaturedEvent = {
@@ -86,17 +86,16 @@ export type FeaturedEvent = {
 // instead). When the flyer arrives, run the script above, then set
 // `flyer: siteImages.featuredEventFlyer` and describe it in `flyerAlt`.
 export const featuredEvent: FeaturedEvent | null = {
-  title: "Third Sunday of Advent",
-  startsOn: "2026-12-13",
-  endsOn: "2026-12-13",
-  time: churchInfo.worship.time,
+  title: "Christmas Service",
+  startsOn: "2026-12-25",
+  endsOn: "2026-12-25",
+  time: "10:30 AM",
   location: churchInfo.address.short,
   directionsUrl: churchInfo.address.directionsUrl,
   summary:
-    "Join us for Sunday worship this Advent as we rejoice in the Lord, giving thanks through thick and thin and trusting Him to fill us with His joy.",
-  flyer: siteImages.featuredEventFlyer,
-  flyerAlt:
-    "\"Joy in our Lord\" flyer, 1 Thessalonians 5:16-24, Sunday Worship Service: a sunlit church with stained-glass windows, where a family and congregation raise their hands in praise toward a glowing cross, with a Tamil verse from 1 Thessalonians 5:16-18 on a parchment banner. Sunday, December 13, 2026, 10:30 AM CST, Christ Tamil Church Chicago, 1330 63rd St, Downers Grove, IL 60516."
+    "Join us on Christmas morning as we worship the newborn King and celebrate the good news: a Saviour is born, Christ the Lord.",
+  flyer: null,
+  flyerAlt: ""
 };
 
 export type ChurchEvent = {
