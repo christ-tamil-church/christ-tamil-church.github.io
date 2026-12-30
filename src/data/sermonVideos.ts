@@ -30,7 +30,9 @@ export const sermonPlaylists = [
 export type SermonPlaylistId = (typeof sermonPlaylists)[number]["id"];
 
 export const sermonVideos: SermonVideo[] = [
-  // Praise & Worship (37)
+  // Praise & Worship (39)
+  { title: "Christ Tamil Church Chicago – Praise & Worship | December 13, 2026", youtubeId: "KylVWmZ1M7s", playlistId: "praise-worship" },
+  { title: "Christ Tamil Church Chicago – Praise & Worship | December 6, 2026", youtubeId: "71pKVcNkLrE", playlistId: "praise-worship" },
   { title: "Christ Tamil Church Chicago – Praise & Worship | November 29, 2026", youtubeId: "ZtYYshvW1hs", playlistId: "praise-worship" },
   { title: "Christ Tamil Church Chicago – Praise & Worship | Thanksgiving | November 26, 2026", youtubeId: "U3BxMPXr1aQ", playlistId: "praise-worship" },
   { title: "Christ Tamil Church Chicago – Praise & Worship | November 22, 2026", youtubeId: "gggIyNAjrQU", playlistId: "praise-worship" },
@@ -129,7 +131,9 @@ export const sermonVideos: SermonVideo[] = [
   { title: "1st Anniversary Celebration of Christ Tamil Church Chicago May 7 2016", youtubeId: "wV3sDlnQoas", playlistId: "church-anniversary" },
   { title: "Christ Tamil Church 1st Year Journey PRAISE BE TO GOD MAY 2016", youtubeId: "P7wVQvHpum0", playlistId: "church-anniversary" },
   { title: "Pastor Jagan Ordination and Installation OCT6 2019", youtubeId: "yzZKj1jQYV8", playlistId: "church-anniversary" },
-  // Christmas Programs (36)
+  // Christmas Programs (38)
+  { title: "Christ Tamil Church Chicago | Love is Born | Christmas Song | Choir | Christmas Service 2026", youtubeId: "FKUaLUaWuQU", playlistId: "christmas-programs" },
+  { title: "Christ Tamil Church Chicago | Family Carol Service 2026", youtubeId: "Cxxd5l_xqeo", playlistId: "christmas-programs" },
   { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Kutty Kutty Poovai | Dance by CTC Tiny Tots", youtubeId: "XOirjtwpvbw", playlistId: "christmas-programs" },
   { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Do You Hear What I Hear? | Song by CTC Boys", youtubeId: "toSMmAOSJ9Y", playlistId: "christmas-programs" },
   { title: "Christ Tamil Church Chicago | Christmas Festival 2026 | Nativity | Presentation by CTC Kids", youtubeId: "y6Vnd75wXeg", playlistId: "christmas-programs" },
