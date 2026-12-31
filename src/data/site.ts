@@ -42,9 +42,9 @@ export const heroHeadline: {
   secondLine: string;
   greenLine: "first" | "second";
 } = {
-  firstLine: "பக்தரே வாரும் ஆசை ஆவலோடும்",
+  firstLine: "வருஷத் துவக்கத்தில்,",
   firstLineRest: "",
-  secondLine: "நீர் பாரும், நீர் பாரும் இப்பாலனை;",
+  secondLine: "வந்தேன் இயேசு நாமத்தில்",
   greenLine: "first"
 };
 
@@ -54,9 +54,9 @@ export const heroHeadline: {
 // tablets and phones automatically; shorter verses read best in the hero.
 export const verseOfTheWeek = {
   label: "Focus Verse for the Week",
-  // Tamil O.V. wording copied from wordproject.org/bibles/tm/42/2.htm
-  text: "இன்று கர்த்தராகிய கிறிஸ்து என்னும் இரட்சகர் உங்களுக்குத் தாவீதின் ஊரிலே பிறந்திருக்கிறார்.",
-  reference: "Luke 2:11"
+  // Tamil O.V. wording copied from wordproject.org/bibles/tm/19/84.htm
+  text: "உம்மிலே பெலன்கொள்ளுகிற மனுஷனும் தங்கள் இருதயங்களில் செவ்வையான வழிகளைக் கொண்டிருக்கிறவர்களும் பாக்கியவான்கள்.",
+  reference: "Psalm 84:5"
 } as const;
 
 export type FeaturedEvent = {
@@ -86,14 +86,14 @@ export type FeaturedEvent = {
 // instead). When the flyer arrives, run the script above, then set
 // `flyer: siteImages.featuredEventFlyer` and describe it in `flyerAlt`.
 export const featuredEvent: FeaturedEvent | null = {
-  title: "Christmas Service",
-  startsOn: "2026-12-25",
-  endsOn: "2026-12-25",
-  time: "10:30 AM",
+  title: "New Year’s Eve Service",
+  startsOn: "2026-12-31",
+  endsOn: "2026-12-31",
+  time: "11:00 PM",
   location: churchInfo.address.short,
   directionsUrl: churchInfo.address.directionsUrl,
   summary:
-    "Join us on Christmas morning as we worship the newborn King and celebrate the good news: a Saviour is born, Christ the Lord.",
+    "Join us on New Year’s Eve as we give thanks for the year behind us and step into the new year in the name of Jesus.",
   flyer: null,
   flyerAlt: ""
 };
