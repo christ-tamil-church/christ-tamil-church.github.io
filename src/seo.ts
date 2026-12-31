@@ -1,7 +1,7 @@
 import { audioArchiveItemUrl, audioArchivePath, audioSermonUrl, isoDuration, preservedSermons } from "./data/audioArchive";
 import { clayPotPath, clayPotWritingPath, clayPotWritings, type ClayPotSlug } from "./data/clayPot";
 import { siteImages } from "./data/images";
-import { latestVideo, videoSummary, videoUploadDate } from "./data/latestVideo";
+import { latestVideo, serviceDateTime, videoSummary, videoUploadDate } from "./data/latestVideo";
 import { churchInfo } from "./data/site";
 
 // The one place the public domain lives. Canonical URLs, Open Graph tags,
@@ -247,7 +247,7 @@ export function structuredData(pathname: string) {
           name: sermon.part ? `${sermon.theme} (part ${sermon.part})` : sermon.theme,
           contentUrl: audioSermonUrl(sermon),
           encodingFormat: "audio/mpeg",
-          uploadDate: sermon.date,
+          uploadDate: serviceDateTime(sermon.date),
           ...(sermon.durationSec ? { duration: isoDuration(sermon.durationSec) } : {}),
           author: { "@type": "Person", name: sermon.speaker },
           publisher: { "@id": churchId }

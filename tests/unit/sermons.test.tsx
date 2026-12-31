@@ -165,7 +165,8 @@ describe("latest video helpers", () => {
 
   it("prefers YouTube's publish time and falls back to the date in the title", () => {
     expect(videoUploadDate({ youtubeId: "x", title: "Worship | March 9, 2025", publishedAt: "2025-03-10T05:00:00+00:00" })).toBe("2025-03-10T05:00:00+00:00");
-    expect(videoUploadDate({ youtubeId: "x", title: "Worship | March 9, 2025" })).toBe("2025-03-09");
+    expect(videoUploadDate({ youtubeId: "x", title: "Worship | March 9, 2025" })).toBe("2025-03-09T10:30:00-05:00");
+    expect(videoUploadDate({ youtubeId: "x", title: "Worship | December 28, 2026" })).toBe("2026-12-28T10:30:00-06:00");
     expect(videoUploadDate({ youtubeId: "x", title: "Worship" })).toBeUndefined();
   });
 

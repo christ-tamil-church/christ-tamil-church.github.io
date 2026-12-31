@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { siteImages } from "../../src/data/images";
 import { sermonVideos } from "../../src/data/sermonVideos";
+import { audioArchivePath } from "../../src/data/audioArchive";
+import { serviceDateTime } from "../../src/data/latestVideo";
 import { churchInfo } from "../../src/data/site";
 import {
   absoluteUrl,
@@ -169,12 +171,23 @@ describe("structuredData", () => {
       "@id": `${siteUrl}/sermons/#latest-video`,
       name: first.title,
       thumbnailUrl: [`https://i.ytimg.com/vi/${first.youtubeId}/hqdefault.jpg`],
-      uploadDate: expect.stringMatching(/^\d{4}-\d{2}-\d{2}/),
+      uploadDate: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}([+-]\d{2}:\d{2}|Z)$/),
       embedUrl: `https://www.youtube-nocookie.com/embed/${first.youtubeId}`,
       publisher: { "@id": `${siteUrl}/#church` }
     });
     expect(nodeOfType(structuredData("/") as Graph, "VideoObject")).toBeUndefined();
     expect(nodeOfType(structuredData("/worship") as Graph, "VideoObject")).toBeUndefined();
+  });
+
+  it("gives every archived audio sermon a full uploadDate with a Chicago time zone", () => {
+    const list = nodeOfType(structuredData(audioArchivePath) as Graph, "ItemList");
+    const items = (list?.itemListElement as { item: { uploadDate: string } }[]).map((entry) => entry.item);
+    expect(items.length).toBeGreaterThan(0);
+    for (const { uploadDate } of items) {
+      expect(uploadDate).toMatch(/^\d{4}-\d{2}-\d{2}T10:30:00-0[56]:00$/);
+    }
+    expect(serviceDateTime("2020-03-08")).toBe("2020-03-08T10:30:00-05:00");
+    expect(serviceDateTime("2020-02-23")).toBe("2020-02-23T10:30:00-06:00");
   });
 
   it("builds nested breadcrumbs from page labels", () => {

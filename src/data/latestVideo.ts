@@ -29,13 +29,35 @@ export function splitVideoTitle(title: string) {
   return { name: name || title, date, detail: detail || undefined };
 }
 
-/** The date a video was published, as an ISO string: YouTube's timestamp, else the date in its title. */
+/** Chicago's UTC offset ("-06:00" or "-05:00") on a given YYYY-MM-DD. */
+function chicagoOffset(isoDate: string) {
+  const name = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", timeZoneName: "longOffset" })
+    .formatToParts(new Date(`${isoDate}T12:00:00Z`))
+    .find((part) => part.type === "timeZoneName")?.value;
+  return name?.match(/[+-]\d{2}:\d{2}/)?.[0] ?? "-06:00";
+}
+
+/**
+ * A service date (YYYY-MM-DD) as a full ISO 8601 datetime at the 10:30 AM
+ * Chicago service time. Google rejects a bare date in structured-data
+ * uploadDate fields, so use this wherever only the date is known.
+ */
+export function serviceDateTime(isoDate: string) {
+  return `${isoDate}T10:30:00${chicagoOffset(isoDate)}`;
+}
+
+/**
+ * When a video was published, as a full ISO 8601 datetime with a time zone
+ * (Google rejects a bare date for VideoObject.uploadDate): YouTube's
+ * timestamp, else the service date in its title at the 10:30 AM Chicago
+ * service time.
+ */
 export function videoUploadDate(video: LatestVideo) {
   if (video.publishedAt) return video.publishedAt;
   const match = video.title.match(titleDatePattern);
   if (!match) return undefined;
   const month = MONTHS.findIndex((name) => name.toLowerCase() === match[1].toLowerCase()) + 1;
-  return `${match[3]}-${String(month).padStart(2, "0")}-${match[2].padStart(2, "0")}`;
+  return serviceDateTime(`${match[3]}-${String(month).padStart(2, "0")}-${match[2].padStart(2, "0")}`);
 }
 
 /** Opening of the YouTube description, without emoji or hashtags, trimmed at a word near maxLength. */
