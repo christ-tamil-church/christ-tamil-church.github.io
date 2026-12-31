@@ -30,7 +30,8 @@ export const sermonPlaylists = [
 export type SermonPlaylistId = (typeof sermonPlaylists)[number]["id"];
 
 export const sermonVideos: SermonVideo[] = [
-  // Praise & Worship (39)
+  // Praise & Worship (40)
+  { title: "Christ Tamil Church Chicago – Praise & Worship | December 20, 2026", youtubeId: "uHh8cPk2qn4", playlistId: "praise-worship" },
   { title: "Christ Tamil Church Chicago – Praise & Worship | December 13, 2026", youtubeId: "KylVWmZ1M7s", playlistId: "praise-worship" },
   { title: "Christ Tamil Church Chicago – Praise & Worship | December 6, 2026", youtubeId: "71pKVcNkLrE", playlistId: "praise-worship" },
   { title: "Christ Tamil Church Chicago – Praise & Worship | November 29, 2026", youtubeId: "ZtYYshvW1hs", playlistId: "praise-worship" },
