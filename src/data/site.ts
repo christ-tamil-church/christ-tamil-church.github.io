@@ -89,13 +89,14 @@ export const featuredEvent: FeaturedEvent | null = {
   title: "New Year’s Eve Service",
   startsOn: "2026-12-31",
   endsOn: "2026-12-31",
-  time: "11:00 PM",
+  time: "11:30 PM",
   location: churchInfo.address.short,
   directionsUrl: churchInfo.address.directionsUrl,
   summary:
     "Join us on New Year’s Eve as we give thanks for the year behind us and step into the new year in the name of Jesus.",
-  flyer: null,
-  flyerAlt: ""
+  flyer: siteImages.featuredEventFlyer,
+  flyerAlt:
+    "\"Welcome 2027\" New Year Vigil Service flyer: Watchnight Service on December 31, with praise, worship and a promise message. A sunrise through church arches, and beside an open Bible the Promise Verse for 2027, Psalm 84:5 in English and Tamil: \"Blessed are those whose strength is in You, whose hearts are set on pilgrimage.\" All are welcome. Christ Tamil Church Chicago, 1330 63rd St, Downers Grove, IL 60516."
 };
 
 export type ChurchEvent = {
